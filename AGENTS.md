@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v41). Its older entries are **partly
-stale**: the skill tree, ball pit and tool sphere it describes are no longer on the site.
+`HANDOFF.md` is the chronological changelog (v3 → v42). Its older entries are **partly
+stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-11-26**.
+Last updated on **2026-12-17**.
 
 ---
 
@@ -70,9 +70,10 @@ These are explicit decisions Adel made during development.
    to the navbar or the title blocks.
 6. Banner backgrounds per page (§6) are Adel's choices. Specifics: **Grid Scan** is "graph
    paper" (cream band, tan lines, **light-blue `#7cc4ff` scan**, no wobble or blur).
-   **Liquid Ether** uses warm candles only (red, orange, yellow). **Dot Grid** is **green**.
-7. Every page's title block is tall (`min(72vh,720px)`). It pins and shrinks or fades on
-   scroll, and that effect is shared by all pages.
+   The Skills **Dither Explosion** uses red, orange and yellow dots. **Dot Grid** is **green**.
+7. Projects, Education and Experience share a tall title block (`min(72vh,720px)` on
+   desktop) that pins and shrinks or fades on scroll. Skills has its own full-screen
+   hero that leads straight into the cylinder. Home and Contact keep their own layouts.
 
 **Content**
 
@@ -102,12 +103,12 @@ These are explicit decisions Adel made during development.
 |---|---|
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
-| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | All scrollytelling, pins, scrubs, counters |
-| three 0.180 | Lanyard, Liquid Ether, Hyperspeed, Grid Scan |
+| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects, Education and Experience scroll effects |
+| three 0.180 | Lanyard, Hyperspeed, Grid Scan |
 | postprocessing | Hyperspeed bloom and SMAA pipeline |
-| matter-js | FallingText title, Skill Signal Board |
+| matter-js | FallingText title |
 | @splinetool/react-spline + runtime | 3D robot on Home |
-| lucide-react | Icons in the Skill Signal Board |
+| lucide-react | Skills navigation and evidence links |
 
 `face-api.js` was **removed** in the security audit. The GridScan webcam feature it powered
 is gone.
@@ -120,23 +121,24 @@ is gone.
 vercel.json                Production security headers, including CSP
 src/
   main.jsx, App.jsx        HashRouter shell: ScrollToTop, ambient, Nav, eager Home + lazy routes
-  index.css                ~930 lines: palette vars + all layout/component styles
+  index.css                Palette variables, shared layouts and component styles
   pages/                   Home, Projects, Skills, Education, Experience, Contact
   sections/                Hero, Nav, Contact (links + warp), projects/*Project.jsx (5 cards)
   components/
     PageHeader.jsx         Shared title block: optional animated bg, gsap pin + shrink/fade on scroll
     SectionBackground.jsx  Lazy, visibility-gated React Bits backgrounds + Hyperspeed palette table
     RouteMetadata.jsx      Per-route title, description, canonical and social metadata
-    backgrounds/           Vendored React Bits: LiquidEther, GridScan, DotGrid, Hyperspeed
-    text/                  React Bits text effect ports: DecryptedText, TextType, FallingText, CurvedLoop
+    backgrounds/           Vendored React Bits: GridScan, DotGrid, Hyperspeed
+    text/                  React Bits text effect ports: DecryptedText, FallingText, CurvedLoop
     lanyard/               Custom three.js lanyard (Lanyard.jsx, kclTextures.js)
     ChapterIntro.jsx       Projects-page pinned chapter scenes
     ProjectSection.jsx     Project card wrapper (--pc candle per project)
-    SkillSignalBoard.jsx   Skills page main experience
+    skills/                dither.js, useSkillScroll.js and skills.css for the Skills route
     SplineScene.jsx        21st.dev port + error boundary + Home load handoff
     WarpBackground.jsx     Magic UI port (CSS keyframes)
     CoolModeZone.jsx       Magic UI Cool Mode as one delegated listener
-  data/tools.js            TOOLS list + CANDLES array (shared)
+  data/skills.js           Ordered categories, tools, descriptions and evidence for Skills
+  data/tools.js            Shared CANDLES array for Cool Mode and Warp
   confetti.js              Dependency-free candle-colored confetti burst
   useReveal.js             IntersectionObserver .reveal → .in fade-up (per page)
   useProjectsScrolly.js    Projects scrollytelling
@@ -182,11 +184,11 @@ legacy/                    Old single-file v2 site, kept for reference
     for legibility.
   - `.page-header.has-bg .wrap { width:100% }` is **required**. Without it the flex item
     shrinks to its content and titles jump left (this was the FallingText "shift" bug).
-- **gsap hygiene:** every hook uses `gsap.matchMedia()` and `mm.revert()` on unmount, so
+- **gsap hygiene:** each GSAP hook uses `gsap.matchMedia()` and `mm.revert()` on unmount, so
   triggers die on route change. Lazy images call `ScrollTrigger.refresh()` on load.
 - **CoolModeZone:** a single document-level pointer listener. Coverage is the `SELECTORS`
   list at the top of the file (hero quick-links, project link pills, rail buttons, contact
-  links, and skill-board proof links). Particles are SVG circles in candle colors, built
+  links, Skills evidence links and carousel buttons). Particles are SVG circles in candle colors, built
   with `createElementNS` rather than innerHTML.
 
 ---
@@ -234,19 +236,19 @@ legacy/                    Old single-file v2 site, kept for reference
   - **Agent:** about 230 lines, 3 stages.
   - **ci-k8s:** Jenkins → Docker → K8s, 2 replicas, readiness and liveness probes.
 
-### Skills (`pages/Skills.jsx` → `components/SkillSignalBoard.jsx`)
+### Skills (`pages/Skills.jsx`, `components/skills/`, `data/skills.js`)
 
-- **Header:** Liquid Ether (warm candles only) with a **TextType** typewriter cycling "The
-  skill signal board" / "Pull on the system" / "See what connects".
-- **The Skill Signal Board:**
-  - Six channel tabs (DL, RET, LLM, EVAL, ENG, OPS), each in its own candle.
-  - A "live patch" field where three capability modules hang on matter-js spring
-    constraints (zero gravity), wired by SVG cables to anchor ports. Modules are draggable
-    and clickable. A **Reset** button restores the console layout.
-  - An inspector panel with a signal-wave animation and a "proven in" link to /projects.
-  - A tool grid. Clicking a tool nudges the related module.
-  - Reduced motion places the modules statically.
-- A CTA line underneath links to Projects.
+- The full-screen hero has copy on the left and a halftone sphere on the right. On
+  narrow portrait screens the sphere sits below the copy. `dither.js` draws seeded dots
+  on a 2D canvas, projecting them into radial streaks as the view moves into the sphere.
+- One sticky stage follows native vertical scroll. `useSkillScroll.js` maps the same
+  position to the particles, camera and CSS 3D rotation in both directions. The constants
+  `INTRO`, `STEP` and `HOLD` tune the approach, travel per card and pause between turns.
+- Six HTML cards sit around a vertical cylinder in order from Deep learning to Delivery
+  & ops. Only the front card is interactive. Scrolling stops at the last card. The
+  arrows and six category buttons scroll to the same positions as manual scrolling.
+- Reduced motion and windows too short for the tallest card use a static sphere and
+  stacked cards. Resize and motion preference changes recheck the fit.
 
 ### Education (`pages/Education.jsx`, `useEducationScrolly.js`)
 
@@ -305,12 +307,13 @@ legacy/                    Old single-file v2 site, kept for reference
 
 | Component | Source | Local changes |
 |---|---|---|
-| LiquidEther, DotGrid | React Bits registry | Themed via SectionBackground |
+| DotGrid | React Bits registry | Themed via SectionBackground |
 | Hyperspeed | React Bits registry | Themed via SectionBackground; compares logical canvas dimensions to avoid redundant resize work on high-density screens |
 | GridScan | React Bits | **LOCAL PATCHES:** alpha fades with distance (upstream painted lines black on light backgrounds); webcam/face-api code removed entirely |
-| DecryptedText, TextType, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
+| DecryptedText, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
 | SplineScene | 21st.dev (serafim/splite) | Tailwind → CSS; error boundary; `onLoad` forwarded for the Home poster handoff |
 | WarpBackground, Cool Mode | Magic UI MCP | framer-motion → CSS keyframes; Cool Mode → delegated listener |
+| Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
 | Lanyard | Original (React Bits-style behavior, no @react-three deps) | n/a |
 
 The retired skill tree, tool sphere, ball pit, InfiniteMenu, morph/parallax experiments,
@@ -328,7 +331,7 @@ HeroShader and theme code were removed in v22, together with `gl-matrix` and the
 | `--text-dim` | `#6f6880` | Secondary text |
 | `--c-red` | `#ff4d4d` | `--accent` |
 | `--c-orange` | `#ff9f1c` | |
-| `--c-yellow` | `#ffd23f` | Signal board uses darker `#d6a600` for contrast |
+| `--c-yellow` | `#ffd23f` | Delivery & ops card |
 | `--c-green` | `#2ec27e` | |
 | `--c-blue` | `#3b82f6` | `--accent2` |
 | `--c-purple` | `#8b5cf6` | |
@@ -365,8 +368,7 @@ tables in `SectionBackground.jsx` and must be kept in sync by hand.
 4. **Duplication:** the Education BSc entry mentions the student rep role and the 75 mentees,
    which now also have full Leadership panels on Experience. Adel was offered a trim and
    hasn't decided.
-5. **Owner visual review:** all routes were checked at desktop and 390 px, but Adel still
-   needs to approve the new Skill Signal Board's visual direction.
+5. **Owner visual review:** Adel can review the Skills explosion and carousel pacing.
 
 Resolved in v22: one-click Projects rail, mobile Education overflow, stationary-cursor
 FallingText trigger, missing/duplicate page headings, Home's missing `<main>`, route metadata,

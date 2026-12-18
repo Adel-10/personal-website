@@ -10,7 +10,8 @@ const SELECTORS = [
   '.project .links a',
   '.rail button',
   '.contact-links a',
-  '.skillboard-proof a'
+  '.skill-evidence a',
+  '.skills-controls button:enabled'
 ].join(', ');
 
 const SIZES = [10, 14, 18, 24, 30];

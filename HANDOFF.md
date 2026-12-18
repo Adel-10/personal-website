@@ -1,6 +1,20 @@
 > **Agents: read `AGENTS.md` first.** It's the current-state brief. This file is the
 > chronological changelog, and older entries describe things since replaced (e.g. the
-> Skills page is now the Skill Signal Board, not the skill tree).
+> Skills page now uses a dither explosion and a 3D carousel).
+
+# Portfolio handoff notes — v42 (Skills sphere and carousel)
+
+- Replaced the Skill Signal Board, Liquid Ether and typewriter with a warm halftone
+  sphere. Scrolling through the burst reveals six cards on a CSS 3D cylinder.
+  Scrolling back restores the same dots. The animation only redraws on demand.
+- The 18 skills and their tools live in `src/data/skills.js`. The category buttons,
+  arrows and evidence links support keyboard navigation. Reduced motion and short
+  windows show the cards in a vertical list.
+- Verified the production build and a complete round trip in Chrome at six sizes
+  from 320×640 to 1440×900. Forward and reverse frames matched. Also checked touch,
+  resizing, route changes and switching reduced motion while reading a card.
+
+---
 
 # Portfolio handoff notes — v41 (Hyperspeed resize check)
 

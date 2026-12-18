@@ -4,7 +4,6 @@ import RendererBoundary from './RendererBoundary.jsx';
 // Each React Bits background is code-split into its own chunk and only mounted
 // while its section is near the viewport (±25% margin) — so at most ~2 WebGL
 // contexts are alive at any moment while scrolling.
-const LiquidEther = lazy(() => import('./backgrounds/LiquidEther/LiquidEther.jsx'));
 const GridScan = lazy(() => import('./backgrounds/GridScan/GridScan.jsx').then(m => ({ default: m.GridScan })));
 const DotGrid = lazy(() => import('./backgrounds/DotGrid/DotGrid.jsx'));
 const Hyperspeed = lazy(() => import('./backgrounds/Hyperspeed/Hyperspeed.jsx'));
@@ -27,19 +26,6 @@ const HYPERSPEED_COLORS = {
 
 function backgroundFor(kind) {
   switch (kind) {
-    case 'liquid-ether':
-      // warm candles only — blue/purple dyes go muddy-dark on the cream base
-      return (
-        <LiquidEther
-          colors={['#ff4d4d', '#ff9f1c', '#ffd23f']}
-          mouseForce={20}
-          cursorSize={110}
-          resolution={0.5}
-          autoDemo
-          autoSpeed={0.6}
-          autoIntensity={2.2}
-        />
-      );
     case 'grid-scan':
       // "graph paper": faint ink lines on the deeper-cream band (.bg-layer below),
       // candle-red scan beam sweeping across
