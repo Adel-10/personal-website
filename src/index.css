@@ -674,84 +674,13 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   .lanyard-wrap { height: 460px; }
 }
 
-/* ===== warp background (ported from Magic UI) ===== */
-.warp-card {
-  position: relative;
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: clamp(48px, 9vw, 96px) clamp(28px, 6vw, 72px);
-  background: var(--card);
-}
-.warp-bg {
-  pointer-events: none;
-  position: absolute; inset: 0;
-  overflow: hidden;
-  clip-path: inset(0);
-  perspective: 100px;
-  transform-style: preserve-3d;
-  container-type: size;
-  --warp-grid: color-mix(in srgb, var(--text) 14%, transparent);
-}
-.warp-side {
-  position: absolute;
-  transform-style: preserve-3d;
-  container-type: size;
-  background:
-    linear-gradient(var(--warp-grid) 0 1px, transparent 1px var(--beam-size))
-      50% -0.5px / var(--beam-size) var(--beam-size),
-    linear-gradient(90deg, var(--warp-grid) 0 1px, transparent 1px var(--beam-size))
-      50% 50% / var(--beam-size) var(--beam-size);
-}
-.warp-top    { top: 0;    left: 0;  width: 100cqi; height: 100cqmax; transform-origin: 50% 0%;  transform: rotateX(-90deg); }
-.warp-bottom { top: 100%; left: 0;  width: 100cqi; height: 100cqmax; transform-origin: 50% 0%;  transform: rotateX(-90deg); }
-.warp-left   { top: 0;    left: 0;  width: 100cqh; height: 100cqmax; transform-origin: 0% 0%;   transform: rotate(90deg) rotateX(-90deg); }
-.warp-right  { top: 0;    right: 0; width: 100cqh; height: 100cqmax; transform-origin: 100% 0%; transform: rotate(-90deg) rotateX(-90deg); }
-.warp-beam {
-  position: absolute; top: 0;
-  left: var(--x);
-  width: var(--beam-size);
-  aspect-ratio: 1 / var(--ar);
-  background: linear-gradient(var(--beam-color), transparent);
-  transform: translate(-50%, 100cqmax);
-  animation: warp-beam var(--dur) linear var(--delay) infinite;
-}
-@keyframes warp-beam {
-  0%   { transform: translate(-50%, 100cqmax); }
-  100% { transform: translate(-50%, -100%); }
-}
-.warp-content { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .warp-beam { animation: none; opacity: 0; }
-}
-
-/* contact */
-.contact-section { padding-top: 72px; }
-.contact-warp { text-align: center; }
-.contact-inner .contact-line {
-  font-family: var(--mono); font-size: 14.5px;
-  color: var(--text-dim); margin-bottom: 22px;
-}
-.contact-warp .contact-links { justify-content: center; }
-
-.contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
-.contact-links a {
-  font-family: var(--mono); font-size: 14.5px; color: var(--text);
-  border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 20px;
-  text-decoration: none;
-  background: var(--card-strong);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-  transition: transform .2s ease, border-color .2s ease, color .2s ease;
-}
-.contact-links a:hover { border-color: var(--accent-dim); color: var(--accent); transform: translateY(-2px); }
-
 /* scroll reveal */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .project, .contact-links a { transition: none; }
+  .project { transition: none; }
 }
 
 @media (max-width: 720px) {

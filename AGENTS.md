@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v42). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v44). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-17**.
+Last updated on **2026-12-19**.
 
 ---
 
@@ -104,11 +104,11 @@ These are explicit decisions Adel made during development.
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
 | gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects, Education and Experience scroll effects |
-| three 0.180 | Lanyard, Hyperspeed, Grid Scan |
+| three 0.180 | Lanyard, Hyperspeed, Grid Scan, offline Contact video export |
 | postprocessing | Hyperspeed bloom and SMAA pipeline |
 | matter-js | FallingText title |
 | @splinetool/react-spline + runtime | 3D robot on Home |
-| lucide-react | Skills navigation and evidence links |
+| lucide-react | Skills navigation and evidence links, Contact links and playback control |
 
 `face-api.js` was **removed** in the security audit. The GridScan webcam feature it powered
 is gone.
@@ -119,11 +119,12 @@ is gone.
 
 ```
 vercel.json                Production security headers, including CSP
+scripts/contact/           Offline Three.js scene and MP4/WebP export script
 src/
   main.jsx, App.jsx        HashRouter shell: ScrollToTop, ambient, Nav, eager Home + lazy routes
   index.css                Palette variables, shared layouts and component styles
   pages/                   Home, Projects, Skills, Education, Experience, Contact
-  sections/                Hero, Nav, Contact (links + warp), projects/*Project.jsx (5 cards)
+  sections/                Hero, Nav, Contact (glass card and links), projects/*Project.jsx (5 cards)
   components/
     PageHeader.jsx         Shared title block: optional animated bg, gsap pin + shrink/fade on scroll
     SectionBackground.jsx  Lazy, visibility-gated React Bits backgrounds + Hyperspeed palette table
@@ -135,17 +136,17 @@ src/
     ProjectSection.jsx     Project card wrapper (--pc candle per project)
     skills/                dither.js, useSkillScroll.js and skills.css for the Skills route
     SplineScene.jsx        21st.dev port + error boundary + Home load handoff
-    WarpBackground.jsx     Magic UI port (CSS keyframes)
+    contact/               Colonnade video playback and Contact CSS
     CoolModeZone.jsx       Magic UI Cool Mode as one delegated listener
   data/skills.js           Ordered categories, tools, descriptions and evidence for Skills
-  data/tools.js            Shared CANDLES array for Cool Mode and Warp
+  data/tools.js            CANDLES array for Cool Mode
   confetti.js              Dependency-free candle-colored confetti burst
   useReveal.js             IntersectionObserver .reveal → .in fade-up (per page)
   useProjectsScrolly.js    Projects scrollytelling
   useEducationScrolly.js   Education timeline scrollytelling
   useExperienceScrolly.js  Experience horizontal rides (any number of .xp-pin sections)
 public/
-  assets/                  Project figures and robot intro poster (WebP)
+  assets/                  Project figures, robot and Contact posters (WebP), Contact videos (MP4)
   assets/fonts/            Roboto Regular WOFF2 for the Home name and its OFL license
   assets/lanyard/          wordmark.webp (front), crest.webp (back): KCL images from Adel
   favicon.svg              Solid-red, single-candle favicon
@@ -294,12 +295,20 @@ legacy/                    Old single-file v2 site, kept for reference
   headings, statistics and spacing with viewport height. Resizing the window or
   changing text size rechecks the fit.
 
-### Contact (`pages/Contact.jsx`, `sections/Contact.jsx`)
+### Contact (`pages/Contact.jsx`, `sections/Contact.jsx`, `components/contact/`)
 
-- A single Magic UI **Warp Background** card. Candle beams stream through a perspective grid
-  around three links (email, GitHub, LinkedIn). All of them have Cool Mode. The page keeps a
-  visually hidden `h1` after the decorative banner's removal, and the card begins below the
-  fixed navigation with a deliberate gap.
+- A two-second wireframe entrance plays once, then the camera travels continuously down
+  the hall. The five-second loop covers exactly one pair of columns at constant speed.
+  Portrait and landscape each have a silent H.264 intro, loop and WebP poster.
+- The centered glass panel uses CSS backdrop blur and highlights. Email, GitHub and
+  LinkedIn are HTML links with Cool Mode and keyboard focus styles. The page keeps a
+  visually hidden `h1` and a pause/play button in the lower right.
+- Playback pauses in hidden tabs. Reduced motion and supported Save-Data settings
+  skip video loading. The still image also covers loading and playback failure.
+- Only the offline exporter uses Three.js for Contact. The MP4s and posters in
+  `public/assets/` ship with the site. To regenerate them, run
+  `node scripts/contact/render.mjs` with Chrome, Playwright and FFmpeg with libx264
+  available locally. The script accepts `NODE_PATH` and `FFMPEG` for external tools.
 
 ---
 
@@ -312,7 +321,8 @@ legacy/                    Old single-file v2 site, kept for reference
 | GridScan | React Bits | **LOCAL PATCHES:** alpha fades with distance (upstream painted lines black on light backgrounds); webcam/face-api code removed entirely |
 | DecryptedText, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
 | SplineScene | 21st.dev (serafim/splite) | Tailwind → CSS; error boundary; `onLoad` forwarded for the Home poster handoff |
-| WarpBackground, Cool Mode | Magic UI MCP | framer-motion → CSS keyframes; Cool Mode → delegated listener |
+| Cool Mode | Magic UI MCP | Single delegated listener |
+| Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |
 | Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
 | Lanyard | Original (React Bits-style behavior, no @react-three deps) | n/a |
 
@@ -368,7 +378,7 @@ tables in `SectionBackground.jsx` and must be kept in sync by hand.
 4. **Duplication:** the Education BSc entry mentions the student rep role and the 75 mentees,
    which now also have full Leadership panels on Experience. Adel was offered a trim and
    hasn't decided.
-5. **Owner visual review:** Adel can review the Skills explosion and carousel pacing.
+5. **Owner visual review:** Adel can review the Contact camera movement and liquid glass card.
 
 Resolved in v22: one-click Projects rail, mobile Education overflow, stationary-cursor
 FallingText trigger, missing/duplicate page headings, Home's missing `<main>`, route metadata,

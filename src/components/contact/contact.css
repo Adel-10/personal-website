@@ -1,0 +1,150 @@
+.contact-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 88px clamp(16px, 7vw, 60px) 68px;
+  background: #b7baac;
+}
+
+.contact-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('/assets/colonnade.webp') center / 100% 100% no-repeat;
+}
+@media (orientation: portrait) {
+  .contact-scene { background-image: url('/assets/colonnade-portrait.webp'); }
+}
+
+.contact-scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Both renders frame the columns relative to the edges of the screen. */
+  object-fit: fill;
+  opacity: 0;
+}
+.contact-scene .is-playing { opacity: 1; }
+
+.contact-motion {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--text);
+  background: rgb(255 253 247 / 68%);
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.contact-motion svg { width: 17px; height: 17px; fill: currentColor; }
+.contact-motion:is(:hover, :focus-visible) { background: var(--bg); }
+.contact-motion:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* Blur just the glass panel and keep the links sharp above the moving stone. */
+.contact-links {
+  position: relative;
+  width: min(100%, 450px);
+  min-width: 0;
+  padding: 12px clamp(12px, 1.7vw, 22px);
+  border-radius: 34px;
+  border: 1px solid rgb(255 255 255 / 64%);
+  background: rgb(255 253 247 / 38%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 1px 1px 2px rgb(255 255 255 / 90%),
+    inset -1px -1px 2px rgb(255 255 255 / 62%),
+    inset 0 0 14px rgb(255 255 255 / 36%),
+    inset 0 0 4px rgb(55 43 72 / 25%),
+    0 2px 4px rgb(38 28 57 / 10%),
+    0 24px 56px -12px rgb(38 28 57 / 28%);
+}
+
+.contact-links a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.5vw, 22px);
+  align-items: center;
+  padding: clamp(15px, 2.5vh, 23px) clamp(8px, 1.4vw, 18px);
+  text-decoration: none;
+  color: var(--text);
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.028em;
+  overflow-wrap: anywhere;
+  border-radius: 19px;
+  transition: background-color .2s;
+}
+
+.contact-links a + a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 10px;
+  height: 1px;
+  background: rgb(35 30 46 / 13%);
+  box-shadow: 0 1px rgb(255 255 255 / 37%);
+}
+
+.contact-label {
+  display: block;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #494452;
+}
+
+.contact-icon { display: flex; }
+.contact-icon svg, .contact-arrow {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-arrow {
+  width: 21px;
+  height: 21px;
+  transition: transform .22s ease;
+}
+
+.contact-links a:is(:hover, :focus-visible) { background: rgb(255 255 255 / 32%); }
+.contact-links a:focus-visible { outline: 2px solid var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-links a:is(:hover, :focus-visible) .contact-arrow { transform: translate(3px, -3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-links a { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .contact-links { padding: 9px; border-radius: 26px; }
+  .contact-links a { padding-block: 20px; }
+  .contact-icon svg { width: 21px; height: 21px; }
+  .contact-arrow { width: 18px; height: 18px; }
+}
+@media (max-width: 374px) {
+  .contact-page { padding: 112px 12px 68px; }
+  .contact-links a { font-size: 15px; gap: 7px; }
+}
+
+/* On short landscape screens the pause button fits beside the panel. */
+@media (min-width: 540px) and (max-height: 410px) {
+  .contact-page { padding-block: 72px 12px; }
+  .contact-links { max-width: calc(100vw - 136px); }
+  .contact-links a { padding-block: clamp(10px, 9vh - 17px, 15px); }
+}

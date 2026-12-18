@@ -2,6 +2,31 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v44 (Continuous Contact video)
+
+- Moved the Three.js colonnade into `scripts/contact/` for offline rendering.
+  Contact now plays the wireframe entrance once and loops five seconds of forward
+  travel. The combined MP4s total 876 kB in landscape or 746 kB in portrait.
+- CSS keeps the card translucent. Playback pauses in hidden tabs and visitors
+  can pause or resume it. Reduced motion and Save-Data use the still image.
+- Checked both joins in decoded frames, verified the production build with the
+  Vercel headers and tested small screens, rotation, playback controls, blocked
+  autoplay, simulated media failure and both static modes.
+
+---
+
+# Portfolio handoff notes — v43 (Contact colonnade and liquid glass)
+
+- Replaced Warp with a local Three.js interpretation of Unicorn Studio’s
+  [Logo Columns](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF). The camera
+  moves through a glowing wireframe entrance and follows the pointer.
+- The glass card keeps the three original links and Cool Mode. Removed the email
+  tagline. Portrait and landscape renders cover reduced motion and WebGL failure.
+- Verified the build, desktop and mobile layouts, keyboard focus, route changes and
+  simulated graphics failures. The local production preview used the Vercel headers.
+
+---
+
 # Portfolio handoff notes — v42 (Skills sphere and carousel)
 
 - Replaced the Skill Signal Board, Liquid Ether and typewriter with a warm halftone
