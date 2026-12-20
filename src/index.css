@@ -366,10 +366,8 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   font-size: 96px; font-weight: 750; letter-spacing: -0.02em;
   fill: var(--c-purple); user-select: none;
 }
-/* LOCAL PATCH: only the ribbon text can start a drag. The empty area hits Hyperspeed. */
+/* LOCAL PATCH: only the ribbon text can start a drag. Empty space passes clicks through. */
 @media (prefers-reduced-motion: no-preference) {
-  .experience-page .page-header .wrap { pointer-events: none; }
-  .experience-page .page-header .sec-sub { pointer-events: auto; width: fit-content; }
   .curved-loop-svg { touch-action: pan-y; }
   .cl-text { pointer-events: visiblePainted; cursor: grab; }
   .curved-loop-svg:active .cl-text { cursor: grabbing; }
@@ -502,83 +500,6 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   box-shadow: 0 0 10px color-mix(in srgb, var(--rc, var(--accent)) 40%, transparent);
 }
 @media (max-width: 1180px) { .rail { display: none; } }
-
-/* ===== experience horizontal drive ===== */
-.xp { padding: 0; }
-.xp-heading { padding: 56px 24px 8px; }
-.xp-heading h2 { margin-bottom: 0; }
-.xp-pin { padding: 24px 0 40px; }
-.xp-track {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 26px; padding: 0 24px;
-}
-.xp-panel { flex: 0 0 auto; width: min(76vw, 860px); }
-.xp-pin.is-horizontal {
-  height: 100vh; padding: var(--xp-top-space) 0 var(--xp-bottom-space);
-  display: flex; align-items: center; position: relative; overflow: hidden;
-}
-.xp-pin.is-horizontal .xp-track {
-  flex-direction: row; width: max-content; flex: none;
-  gap: 6vw; padding: 0 max(12vw, calc((100% - 860px) / 2)); will-change: transform;
-}
-.xp-panel:hover { transform: none; } /* keep panels steady while the track moves */
-.xp-co {
-  font-size: clamp(40px, 7vw, 84px);
-  font-weight: 750; line-height: 1; letter-spacing: -0.03em;
-  color: var(--xc, var(--accent));
-  margin-bottom: 8px;
-}
-.xp-meta { font-family: var(--mono); font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px; }
-.xp-li { position: relative; padding-left: 22px; margin-bottom: 12px; }
-.xp-li::before {
-  content: "▸"; position: absolute; left: 0;
-  color: var(--xc, var(--accent));
-}
-.xp-big {
-  font-family: var(--mono); font-weight: 700;
-  font-size: clamp(40px, 5vw, 64px); line-height: 1;
-  color: var(--xc, var(--accent));
-  margin: 6px 0 18px;
-}
-.xp-big-lbl {
-  display: block; font-size: 13px; font-weight: 400;
-  color: var(--text-dim); margin-top: 6px; letter-spacing: 0;
-}
-.xp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.xp-chips span {
-  font-family: var(--mono); font-size: 12.5px;
-  padding: 5px 12px; border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--xc, var(--accent)) 45%, transparent);
-  color: var(--xc, var(--accent));
-}
-.xp-hint {
-  display: none;
-  position: absolute; right: 28px; bottom: 24px;
-  font-family: var(--mono); font-size: 13px; color: var(--text-dim);
-}
-.xp-pin.is-horizontal .xp-hint { display: block; }
-/* Size leadership cards before the scroll hook measures whether they fit. */
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  #leadership { --xp-panel-width: min(84vw, 860px); }
-  #leadership .xp-panel {
-    width: var(--xp-panel-width);
-    padding-block: clamp(18px, 3.6vh, 34px);
-  }
-  #leadership .xp-pin.is-horizontal .xp-track {
-    padding-inline: calc((100% - var(--xp-panel-width)) / 2);
-  }
-  #leadership .xp-co { font-size: clamp(40px, min(7vw, 8.5vh), 84px); }
-  #leadership .xp-meta { margin-bottom: clamp(10px, 1.9vh, 20px); }
-  #leadership .xp-big {
-    font-size: clamp(40px, min(5vw, 7vh), 64px);
-    margin-bottom: clamp(10px, 1.8vh, 18px);
-  }
-  #leadership .xp-li { line-height: 1.5; margin-bottom: clamp(8px, 1.45vh, 14px); }
-  #leadership .xp-chips { margin-top: clamp(10px, 1.8vh, 18px); }
-}
-@media (max-width: 860px) {
-  .xp-panel { width: 100%; }
-}
 
 /* Interactive KCL card */
 .lanyard-canvas, .lanyard-canvas canvas { width: 100%; height: 100%; display: block; }

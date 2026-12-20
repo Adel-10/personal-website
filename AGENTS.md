@@ -1,7 +1,7 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v46). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v47). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
@@ -71,8 +71,9 @@ These are explicit decisions Adel made during development.
 6. Banner backgrounds per page (§6) are Adel's choices. Specifics: **Grid Scan** is "graph
    paper" (cream band, tan lines, **light-blue `#7cc4ff` scan**, no wobble or blur).
    The Skills **Dither Explosion** uses red, orange and yellow dots. **Dot Grid** is **green**.
-7. Projects and Experience share a tall title block (`min(72vh,720px)` on desktop)
-   that pins and shrinks or fades on scroll. Skills opens on the sphere and leads
+7. Projects has a tall title block (`min(72vh,720px)` on desktop) that pins and
+   shrinks on scroll. Experience opens with floating spheres and separate Professional
+   and Leadership paths. Skills opens on the sphere and leads
    into the cylinder. Education opens directly on high school alongside three
    textbooks and a graduation cap. Home and Contact keep their own layouts.
 
@@ -104,12 +105,12 @@ These are explicit decisions Adel made during development.
 |---|---|
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
-| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects and Experience scroll effects |
-| three 0.180 | Education books, graduation cap and lanyard, Hyperspeed, Grid Scan, offline Contact video export |
-| postprocessing | Hyperspeed bloom and SMAA pipeline |
+| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects scroll effects |
+| three 0.180 | Experience spheres, Education books, graduation cap and lanyard, Grid Scan, offline Contact video export |
+| postprocessing | Retained Hyperspeed component, unused on current routes |
 | matter-js | Retained FallingText component, unused on current routes |
 | @splinetool/react-spline + runtime | 3D robot on Home |
-| lucide-react | Education and Skills navigation, Skills evidence links, Contact links and playback control |
+| lucide-react | Experience, Education and Skills navigation, Skills evidence links, Contact links and playback control |
 
 `face-api.js` was **removed** in the security audit. The GridScan webcam feature it powered
 is gone.
@@ -133,6 +134,7 @@ src/
     backgrounds/           Vendored React Bits: GridScan, DotGrid, Hyperspeed
     text/                  React Bits text effect ports: DecryptedText, FallingText, CurvedLoop
     education/             Three.js book stack, cap, camera poses and Education CSS
+    experience/            Three.js sphere rendering, physics, interaction and Experience CSS
     lanyard/               Custom Three.js lanyard (Lanyard.jsx, bounds.js, kclTextures.js)
     ChapterIntro.jsx       Projects-page pinned chapter scenes
     ProjectSection.jsx     Project card wrapper (--pc candle per project)
@@ -141,14 +143,15 @@ src/
     contact/               Colonnade video playback and Contact CSS
     CoolModeZone.jsx       Magic UI Cool Mode as one delegated listener
   data/skills.js           Ordered categories, tools, descriptions and evidence for Skills
+  data/experience.js       Professional and Leadership roles, details and palette order
   data/tools.js            CANDLES array for Cool Mode
   confetti.js              Dependency-free candle-colored confetti burst
   useReveal.js             IntersectionObserver .reveal → .in fade-up (per page)
   useProjectsScrolly.js    Projects scrollytelling
   useEducationScrolly.js   Education camera orbit, chapter transitions and lanyard entrance
-  useExperienceScrolly.js  Experience horizontal rides (any number of .xp-pin sections)
+  useExperienceScrolly.js  Experience hero and role measurements, scroll progress and navigation
 public/
-  assets/                  Project figures, robot, books and Contact posters (WebP), Contact videos (MP4)
+  assets/                  Project figures, robot, books, Experience and Contact posters (WebP), Contact videos (MP4)
   assets/fonts/            Roboto Regular WOFF2 for the Home name and its OFL license
   assets/lanyard/          wordmark.webp (front), crest.webp (back): KCL images from Adel
   favicon.svg              Solid-red, single-candle favicon
@@ -168,13 +171,13 @@ legacy/                    Old single-file v2 site, kept for reference
 - **SectionBackground:** each background is its own lazy chunk. It mounts only while within
   ±25% of the viewport, so at most about two WebGL contexts are alive at once. It skips
   animation under reduced motion. DotGrid uses a 2D canvas.
-- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, robot, books and lanyard
+- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, robot, spheres, books and lanyard
   before their lazy imports run. Each renderer handles React errors and canvas context
-  loss locally. Banners fall back to page color, Home to its poster, and Education to
+  loss locally. Banners fall back to page color, Home and Experience to posters, and Education to
   a book poster and static card. DotGrid has the same error isolation and skips the WebGL check.
 - **Grid Scan:** Projects uses the direct Three.js shader renderer only. Its unused
-  post-processing path was removed locally, so Projects does not fetch that dependency;
-  Hyperspeed still uses and loads `postprocessing` on Experience.
+  post-processing path was removed locally. Hyperspeed and CurvedLoop are retained
+  in the source but no longer appear on Experience.
 - **Spline cold-load poster:** Only Home requests the high-priority 41 kB transparent
   poster. Spline mounts once the robot box is within 64px of the viewport and stays mounted
   while scrolling. Enabling reduced motion switches back to the poster immediately.
@@ -191,7 +194,8 @@ legacy/                    Old single-file v2 site, kept for reference
   triggers die on route change. Lazy images call `ScrollTrigger.refresh()` on load.
 - **CoolModeZone:** a single document-level pointer listener. Coverage is the `SELECTORS`
   list at the top of the file (hero quick-links, project link pills, rail buttons, contact
-  links, Education chapter controls, Skills evidence links and carousel buttons). Particles are SVG circles in candle colors, built
+  links, Education chapter controls, the Experience Back to top button, Skills evidence
+  links and carousel buttons). Particles are SVG circles in candle colors, built
   with `createElementNS` rather than innerHTML.
 
 ---
@@ -282,27 +286,31 @@ legacy/                    Old single-file v2 site, kept for reference
   `bounds.js` accounts for the rotating card corners, ring and strap radius during
   drag and release. The card stays below the navbar and the strap retracts gradually.
 
-### Experience (`pages/Experience.jsx`, `useExperienceScrolly.js`)
+### Experience (`pages/Experience.jsx`, `components/experience/`, `useExperienceScrolly.js`)
 
-- **Header:** Hyperspeed, with a draggable **CurvedLoop** ribbon reading "Experience ✦ KPMG ✦
-  Batelco ✦ King's ✦". Blank space around the ribbon passes clicks through to Hyperspeed.
-- The page is **two pinned horizontal "rides"**. Vertical scroll drives sideways.
-  - **Ride 1, Professional:**
+- The route opens on **Professional Experience**. The arrow beside the title slides
+  to Leadership and its counterpart slides back. Only the active path's roles appear
+  in the document. Each path ends with Back to top and has no footer.
+  - **Professional** opens in blue.
     - **KPMG** (red): AI Team Intern, Jun–Aug 2025. Azure OpenAI, multi-agent RAG,
       csv/xlsx→SQL, latency work.
-    - **Batelco** (blue): Summer Intern, Jun–Aug 2023. −15% ticket backlog, 1M+ subscribers.
-  - **Ride 2, Leadership** (ordered by significance):
+    - **Batelco** (orange): Summer Intern, Jun–Aug 2023. −15% ticket backlog, 1M+ subscribers.
+  - **Leadership** opens in yellow, with roles ordered by significance.
     - **Engagement lead** (purple): Executive Student Engagement Associate, King's Business
       School Joint Honours, Sep 2024–May 2025. Led a team, 75 first-years mentored (6–7
       personally), workshops, faculty pitches and funding.
     - **Student rep** (green): Informatics, Sep 2023–May 2025, elected twice, 200+ students.
-    - **PhD mentee** (orange): Informatics PhD mentorship, Jan–Mar 2024, HCI, final
+    - **PhD mentee** (yellow): Informatics PhD mentorship, Jan–Mar 2024, HCI, final
       presentation.
-- Cards stack vertically by default. From 861px wide, each group can scroll
-  horizontally when motion is enabled and its tallest card fits below the fixed
-  navigation. Leadership uses wider cards on narrow desktops and scales its
-  headings, statistics and spacing with viewport height. Resizing the window or
-  changing text size rechecks the fit.
+- **Scrolling.** Each role has a summary and three glass panels. Native scroll
+  progress uses measured article positions, so long phone layouts can grow freely.
+- **Gravity.** One Three.js canvas draws the solid and glass spheres as two instanced
+  meshes. They float at the title, fall at the first role and stay down through all
+  later roles. Only the palette changes. Scrolling back to the title restores floating.
+  Pointer movement and taps push the spheres. Gravity stays active when they are tossed.
+- **Performance.** The simulation runs at a fixed 60 Hz with 96 spheres on desktop and
+  54 on narrow screens. Hidden tabs pause. A settled pile redraws on demand. Reduced
+  motion, missing WebGL or context loss uses the active path's portrait or landscape WebP.
 
 ### Contact (`pages/Contact.jsx`, `sections/Contact.jsx`, `components/contact/`)
 
@@ -334,6 +342,7 @@ legacy/                    Old single-file v2 site, kept for reference
 | Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |
 | Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
 | Education books and cap | Original, with [Laocoon](https://www.getlayers.ai/layer/laocoon) as a motion reference | Procedural Three.js model and reversible camera orbit |
+| Experience spheres | [Gravity WebGL](https://www.getlayers.ai/layer/gravity-webgl) and Adel's supplied reference prompt | Custom Three.js field, two independent paths and persistent floor physics |
 | Lanyard | Original (React Bits-style behavior, no @react-three deps) | n/a |
 
 The retired skill tree, tool sphere, ball pit, InfiniteMenu, morph/parallax experiments,
@@ -356,8 +365,9 @@ HeroShader and theme code were removed in v22, together with `gl-matrix` and the
 | `--c-blue` | `#3b82f6` | `--accent2` |
 | `--c-purple` | `#8b5cf6` | |
 
-Glass cards are white with dark translucent borders. WebGL background colors live in JS
-tables in `SectionBackground.jsx` and must be kept in sync by hand.
+Glass cards are white with translucent borders. WebGL background colors live in JS
+tables in `SectionBackground.jsx` and `components/experience/scene.js` and must be
+kept in sync by hand.
 
 ---
 

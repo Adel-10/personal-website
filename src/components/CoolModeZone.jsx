@@ -10,6 +10,7 @@ const SELECTORS = [
   '.project .links a',
   '.rail button',
   '.edu-controls button', // LOCAL PATCH: include the Education chapter controls.
+  '.xp-top', // LOCAL PATCH: include only the Experience body button.
   '.contact-links a',
   '.skill-evidence a',
   '.skills-controls button:enabled'

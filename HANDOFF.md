@@ -2,6 +2,20 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v47 (Experience gravity)
+
+- Replaced the ribbon and horizontal sections with separate Professional and
+  Leadership paths. The title arrows slide between them. Each path scrolls
+  vertically through its own roles and ends with Back to top.
+- One Three.js field floats at the title and falls at the first role. Later
+  roles recolour the same pile. Moving the pointer or tapping tosses the spheres.
+  Static portrait and landscape posters cover reduced motion and WebGL failure.
+- Checked both paths, keyboard navigation, mobile and desktop layouts, route
+  changes, simulated reduced motion, unavailable WebGL and context loss under
+  local Vercel headers. Tested falling, tossing and returning at nine viewport sizes.
+
+---
+
 # Portfolio handoff notes — v46 (Education ends at the degree)
 
 - Removed the fourth stop and kept the degree text, full-size books and cap.
