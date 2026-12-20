@@ -503,55 +503,6 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
 }
 @media (max-width: 1180px) { .rail { display: none; } }
 
-/* ===== education timeline ===== */
-.edu-grid {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 34px;
-  align-items: start;
-}
-.edu-side { position: sticky; top: 90px; }
-.edu-lanyard { height: 540px; margin-bottom: 0; }
-.edu-story {
-  --edu-milestone-gap: 54px;
-  position: relative; padding-left: 36px;
-}
-.edu-line {
-  position: absolute; left: 8px; top: 8px; bottom: var(--edu-milestone-gap); width: 3px;
-  background: var(--glass-border); border-radius: 3px;
-}
-.edu-line-fill {
-  position: absolute; inset: 0;
-  background: var(--c-orange);
-  border-radius: 3px;
-}
-.milestone { position: relative; margin-bottom: var(--edu-milestone-gap); }
-.milestone::before {
-  content: "";
-  position: absolute; left: -34px; top: 14px;
-  width: 13px; height: 13px; border-radius: 50%;
-  background: var(--ms, var(--c-red));
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ms, var(--c-red)) 35%, transparent);
-}
-.ms-year {
-  font-family: var(--mono); font-weight: 700;
-  font-size: clamp(44px, 7vw, 82px); line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--ms, var(--c-red)) 65%, transparent);
-  margin-bottom: 14px;
-  user-select: none;
-}
-.milestone .ms-body h3 { color: var(--ms, var(--c-red)); font-size: 19px; }
-.milestone .ms-body .meta { color: var(--text-dim); }
-.edu-stats { margin-top: 8px; }
-@media (max-width: 900px) {
-  .edu-grid { grid-template-columns: 1fr; }
-  .edu-side { position: static; order: -1; }
-  .edu-lanyard { height: 440px; margin-bottom: 26px; }
-}
-
 /* ===== experience horizontal drive ===== */
 .xp { padding: 0; }
 .xp-heading { padding: 56px 24px 8px; }
@@ -629,33 +580,7 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   .xp-panel { width: 100%; }
 }
 
-/* education & experience entries */
-.entrylist { display: grid; gap: 18px; max-width: 760px; }
-.entry {
-  background: var(--card);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--glass-border); border-radius: 16px;
-  padding: 26px 28px;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-  transition: transform .25s ease, border-color .25s ease;
-}
-.entry:hover { transform: translateY(-2px); border-color: var(--accent-dim); }
-.entry h3 { font-size: 19px; letter-spacing: -0.01em; margin-bottom: 3px; }
-.entry .meta { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 12px; }
-.entry p { font-size: 15px; color: var(--text-dim); margin-bottom: 8px; }
-.entry p:last-child { margin-bottom: 0; }
-.todo { color: var(--accent2); border-bottom: 1px dashed var(--accent2); font-style: italic; }
-
-/* KCL lanyard — full-width, hangs above the degree entry */
-.lanyard-wrap {
-  position: relative;
-  height: 580px;
-  margin-bottom: 26px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
-  background: color-mix(in srgb, var(--bg-alt) 60%, transparent);
-}
+/* Interactive KCL card */
 .lanyard-canvas, .lanyard-canvas canvas { width: 100%; height: 100%; display: block; }
 .lanyard-canvas { position: absolute; inset: 0; }
 .lanyard-grip {
@@ -669,9 +594,6 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   width: 62%; max-width: 240px;
   border-radius: 12px;
   box-shadow: var(--shadow);
-}
-@media (max-width: 640px) {
-  .lanyard-wrap { height: 460px; }
 }
 
 /* scroll reveal */

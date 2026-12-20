@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v44). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v46). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-19**.
+Last updated on **2026-12-20**.
 
 ---
 
@@ -71,9 +71,10 @@ These are explicit decisions Adel made during development.
 6. Banner backgrounds per page (§6) are Adel's choices. Specifics: **Grid Scan** is "graph
    paper" (cream band, tan lines, **light-blue `#7cc4ff` scan**, no wobble or blur).
    The Skills **Dither Explosion** uses red, orange and yellow dots. **Dot Grid** is **green**.
-7. Projects, Education and Experience share a tall title block (`min(72vh,720px)` on
-   desktop) that pins and shrinks or fades on scroll. Skills has its own full-screen
-   hero that leads straight into the cylinder. Home and Contact keep their own layouts.
+7. Projects and Experience share a tall title block (`min(72vh,720px)` on desktop)
+   that pins and shrinks or fades on scroll. Skills opens on the sphere and leads
+   into the cylinder. Education opens directly on high school alongside three
+   textbooks and a graduation cap. Home and Contact keep their own layouts.
 
 **Content**
 
@@ -103,12 +104,12 @@ These are explicit decisions Adel made during development.
 |---|---|
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
-| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects, Education and Experience scroll effects |
-| three 0.180 | Lanyard, Hyperspeed, Grid Scan, offline Contact video export |
+| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects and Experience scroll effects |
+| three 0.180 | Education books, graduation cap and lanyard, Hyperspeed, Grid Scan, offline Contact video export |
 | postprocessing | Hyperspeed bloom and SMAA pipeline |
-| matter-js | FallingText title |
+| matter-js | Retained FallingText component, unused on current routes |
 | @splinetool/react-spline + runtime | 3D robot on Home |
-| lucide-react | Skills navigation and evidence links, Contact links and playback control |
+| lucide-react | Education and Skills navigation, Skills evidence links, Contact links and playback control |
 
 `face-api.js` was **removed** in the security audit. The GridScan webcam feature it powered
 is gone.
@@ -131,7 +132,8 @@ src/
     RouteMetadata.jsx      Per-route title, description, canonical and social metadata
     backgrounds/           Vendored React Bits: GridScan, DotGrid, Hyperspeed
     text/                  React Bits text effect ports: DecryptedText, FallingText, CurvedLoop
-    lanyard/               Custom three.js lanyard (Lanyard.jsx, kclTextures.js)
+    education/             Three.js book stack, cap, camera poses and Education CSS
+    lanyard/               Custom Three.js lanyard (Lanyard.jsx, bounds.js, kclTextures.js)
     ChapterIntro.jsx       Projects-page pinned chapter scenes
     ProjectSection.jsx     Project card wrapper (--pc candle per project)
     skills/                dither.js, useSkillScroll.js and skills.css for the Skills route
@@ -143,10 +145,10 @@ src/
   confetti.js              Dependency-free candle-colored confetti burst
   useReveal.js             IntersectionObserver .reveal → .in fade-up (per page)
   useProjectsScrolly.js    Projects scrollytelling
-  useEducationScrolly.js   Education timeline scrollytelling
+  useEducationScrolly.js   Education camera orbit, chapter transitions and lanyard entrance
   useExperienceScrolly.js  Experience horizontal rides (any number of .xp-pin sections)
 public/
-  assets/                  Project figures, robot and Contact posters (WebP), Contact videos (MP4)
+  assets/                  Project figures, robot, books and Contact posters (WebP), Contact videos (MP4)
   assets/fonts/            Roboto Regular WOFF2 for the Home name and its OFL license
   assets/lanyard/          wordmark.webp (front), crest.webp (back): KCL images from Adel
   favicon.svg              Solid-red, single-candle favicon
@@ -166,10 +168,10 @@ legacy/                    Old single-file v2 site, kept for reference
 - **SectionBackground:** each background is its own lazy chunk. It mounts only while within
   ±25% of the viewport, so at most about two WebGL contexts are alive at once. It skips
   animation under reduced motion. DotGrid uses a 2D canvas.
-- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, robot and lanyard
+- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, robot, books and lanyard
   before their lazy imports run. Each renderer handles React errors and canvas context
-  loss locally. Banners fall back to page color, Home to its poster, and Education to a
-  static card. DotGrid has the same error isolation and skips the WebGL check.
+  loss locally. Banners fall back to page color, Home to its poster, and Education to
+  a book poster and static card. DotGrid has the same error isolation and skips the WebGL check.
 - **Grid Scan:** Projects uses the direct Three.js shader renderer only. Its unused
   post-processing path was removed locally, so Projects does not fetch that dependency;
   Hyperspeed still uses and loads `postprocessing` on Experience.
@@ -189,7 +191,7 @@ legacy/                    Old single-file v2 site, kept for reference
   triggers die on route change. Lazy images call `ScrollTrigger.refresh()` on load.
 - **CoolModeZone:** a single document-level pointer listener. Coverage is the `SELECTORS`
   list at the top of the file (hero quick-links, project link pills, rail buttons, contact
-  links, Skills evidence links and carousel buttons). Particles are SVG circles in candle colors, built
+  links, Education chapter controls, Skills evidence links and carousel buttons). Particles are SVG circles in candle colors, built
   with `createElementNS` rather than innerHTML.
 
 ---
@@ -251,20 +253,25 @@ legacy/                    Old single-file v2 site, kept for reference
 - Reduced motion and windows too short for the tallest card use a static sphere and
   stacked cards. Resize and motion preference changes recheck the fit.
 
-### Education (`pages/Education.jsx`, `useEducationScrolly.js`)
+### Education (`pages/Education.jsx`, `components/education/`, `useEducationScrolly.js`)
 
-- **Header:** green Dot Grid with the title as **FallingText**. Moving the pointer over a
-  word starts the drop. **↺ restart** sits below the physics area and restores the
-  title. The physics area keeps its pre-drop height and allows native wheel scrolling.
-- **Body:** the timeline line draws on scroll and finishes at the bottom of the final card.
-  Reduced motion shows the completed line. Year stamps pop in. **The KCL lanyard rides
-  sticky on the right.**
+- **Scene.** Native scrolling drives one sticky stage. The camera rises and orbits
+  three orange, green and red hardcovers topped by a plum mortarboard with a gold tassel.
+  Unboxed text switches sides on desktop and sits below the sculpture on phones.
+  Scrolling back reverses the same camera path. Three buttons jump to the reading positions.
+- **Rendering.** `books.js` and `cap.js` build the geometry and textures locally.
+  `study.js` holds the camera poses and computes shadows once. `BookStack.jsx` redraws
+  on scroll position changes or resize. The transparent `education-books.webp` poster
+  shows the opening pose while loading and if WebGL fails.
 - **Three milestones:**
   1. **2022:** Ibn Khuldoon National School. Top of class, plus awards.
   2. **'22–'23:** KCL CS Foundation Year. 3 A* equivalents.
-  3. **'23–'26:** BSc CS with Management, first-class with distinction. Modules,
-     dissertation (on-device news summarisation app), student rep, 75 mentees.
-- Reaching milestone 3 fires a **confetti burst**.
+  3. **'23–'26:** BSc CS with Management, first-class with distinction, plus key modules.
+- The degree is the final stop. It keeps the books at full size and celebrates with
+  confetti as a shorter KCL lanyard drops to their left. Adel removed the separate
+  dissertation and leadership stop. Scrolling back past the degree releases the lanyard.
+- Reduced motion and short windows show a static book poster and all the text in normal
+  document flow. Reduced motion also replaces the lanyard with a static card.
 - The master's "next" card and the stats strip were **removed at Adel's request**.
 - **Lanyard:** a custom three.js verlet rope with no artificial forces (no idle breeze or
   wobble), gravity −40 and damping 0.99. The card front composites `wordmark.webp`, the back
@@ -272,6 +279,8 @@ legacy/                    Old single-file v2 site, kept for reference
   the images are missing. The render loop stops once the rope settles or leaves the viewport.
   Grabbing the card resumes the simulation. A touch target follows the card so swipes in the
   empty canvas scroll the page. Resize and artwork loads redraw a resting card.
+  `bounds.js` accounts for the rotating card corners, ring and strap radius during
+  drag and release. The card stays below the navbar and the strap retracts gradually.
 
 ### Experience (`pages/Experience.jsx`, `useExperienceScrolly.js`)
 
@@ -324,6 +333,7 @@ legacy/                    Old single-file v2 site, kept for reference
 | Cool Mode | Magic UI MCP | Single delegated listener |
 | Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |
 | Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
+| Education books and cap | Original, with [Laocoon](https://www.getlayers.ai/layer/laocoon) as a motion reference | Procedural Three.js model and reversible camera orbit |
 | Lanyard | Original (React Bits-style behavior, no @react-three deps) | n/a |
 
 The retired skill tree, tool sphere, ball pit, InfiniteMenu, morph/parallax experiments,
@@ -375,10 +385,7 @@ tables in `SectionBackground.jsx` and must be kept in sync by hand.
 3. **Domain-dependent SEO:** route titles, descriptions, canonical URLs, Open Graph/Twitter
    metadata, `robots.txt`, and the favicon exist. After the final domain is attached, add an
    absolute production `og:url`/canonical fallback and `sitemap.xml` using that domain.
-4. **Duplication:** the Education BSc entry mentions the student rep role and the 75 mentees,
-   which now also have full Leadership panels on Experience. Adel was offered a trim and
-   hasn't decided.
-5. **Owner visual review:** Adel can review the Contact camera movement and liquid glass card.
+4. **Owner visual review:** Adel can review the Education camera path and the bounded lanyard.
 
 Resolved in v22: one-click Projects rail, mobile Education overflow, stationary-cursor
 FallingText trigger, missing/duplicate page headings, Home's missing `<main>`, route metadata,

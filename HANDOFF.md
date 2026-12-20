@@ -2,6 +2,31 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v46 (Education ends at the degree)
+
+- Removed the fourth stop and kept the degree text, full-size books and cap.
+  A shorter interactive KCL lanyard drops to the left of the books.
+- The strap, ring and rotated card stay within invisible walls during drag and
+  release. The card stops below the navbar. The strap retracts gradually.
+- Checked the production build, three stops in both directions, resizing,
+  desktop and phone drags, reduced motion and the WebGL fallback. Also checked
+  projected corners and ring positions against the walls across seven box sizes.
+
+---
+
+# Portfolio handoff notes — v45 (Education books and graduation cap)
+
+- Replaced the Education banner and boxed timeline with a reversible Three.js
+  orbit around three textbooks and a mortarboard. School opens immediately.
+  The degree has separate stops for modules and for dissertation and leadership.
+- The books redraw on demand. The draggable KCL lanyard loads near the degree and
+  drops in at the end. Reduced motion and short screens use a normal reading layout.
+- Checked the production build with local Vercel headers, forward and reverse
+  scrolling, chapter controls, route changes, confetti and dragging. Tested phone,
+  tablet and desktop sizes, rotation, reduced motion, missing WebGL and context loss.
+
+---
+
 # Portfolio handoff notes — v44 (Continuous Contact video)
 
 - Moved the Three.js colonnade into `scripts/contact/` for offline rendering.

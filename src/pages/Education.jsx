@@ -1,12 +1,14 @@
 import { lazy, useRef, useState } from 'react';
-import useReveal from '../useReveal.js';
-import useEducationScrolly from '../useEducationScrolly.js';
-import PageHeader from '../components/PageHeader.jsx';
-import FallingText from '../components/text/FallingText.jsx';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import RendererBoundary from '../components/RendererBoundary.jsx';
 import { makeFrontCanvas } from '../components/lanyard/kclTextures.js';
+import useEducationScrolly from '../useEducationScrolly.js';
+import '../components/education/education.css';
 
+const BookStack = lazy(() => import('../components/education/BookStack.jsx'));
 const Lanyard = lazy(() => import('../components/lanyard/Lanyard.jsx'));
+
+const chapters = ['School', 'Foundation year', 'Degree'];
 
 function StaticCard() {
   const [src] = useState(() => {
@@ -16,91 +18,82 @@ function StaticCard() {
       return `${import.meta.env.BASE_URL}assets/lanyard/wordmark.webp`;
     }
   });
-  return <img className="lanyard-fallback" src={src} alt="King's College London student card" />;
+  return <img className="lanyard-fallback" src={src} alt="King’s College London student card" />;
 }
 
-// Chronological climb: school → foundation → BSc → what's next, with the KCL
-// lanyard pinned alongside. Confetti at "first-class with distinction".
-export default function Education() {
-  useReveal();
-  const main = useRef(null);
-  useEducationScrolly(main);
+function Chapters() {
   return (
-    <main id="main-content" className="page" ref={main} tabIndex="-1">
-      <PageHeader
-        title={
-          <FallingText
-            text="Education — first-class degree, foundation year, top of class"
-            highlightWords={['Education', 'first-class']}
-          />
-        }
-        titleLabel="Education — first-class degree, foundation year, top of class"
-        sub="Formal training behind the projects."
-        background="dot-grid"
-      />
-      <section id="education" className="edu">
-        <div className="wrap edu-grid">
-          <div className="edu-story">
-            <div className="edu-line" aria-hidden="true"><span className="edu-line-fill" /></div>
+    <>
+      <article className="edu-copy edu-school">
+        <div className="edu-year">2022</div>
+        <h2>Ibn Khuldoon National School</h2>
+        <div className="edu-meta">Bahrain · Graduated Sep 2022</div>
+        <p><strong>Top of the graduating class.</strong> I received awards for academic excellence,
+          personal and citizenship qualities, and physical performance.</p>
+      </article>
 
-            <article className="milestone" style={{ '--ms': 'var(--c-orange)' }}>
-              <div className="ms-year">2022</div>
-              <div className="entry ms-body">
-                <h3>Ibn Khuldoon National School — Bahrain</h3>
-                <div className="meta">Graduated Sep 2022 · top of the graduating class</div>
-                <p>
-                  Awards for academic excellence, personal and citizenship qualities, and physical
-                  performance. The launchpad.
-                </p>
-              </div>
-            </article>
+      <article className="edu-copy edu-foundation">
+        <div className="edu-year">’22–’23</div>
+        <h2>Computer Science Foundation Year</h2>
+        <div className="edu-meta">King’s College London<br />Sep 2022 – Jul 2023 · London</div>
+        <p><strong>Three A* equivalents</strong> across Computer Science,
+          Information Technology and Mathematics.</p>
+      </article>
 
-            <article className="milestone" style={{ '--ms': 'var(--c-green)' }}>
-              <div className="ms-year">’22–’23</div>
-              <div className="entry ms-body">
-                <h3>Computer Science Foundation Year — King's College London</h3>
-                <div className="meta">Sep 2022 – Jul 2023 · London</div>
-                <p>
-                  3 A* equivalents across Computer Science, Information Technology, and Mathematics —
-                  a clean sweep into the degree.
-                </p>
-              </div>
-            </article>
+      <article className="edu-copy edu-degree">
+        <div className="edu-year">’23–’26</div>
+        <h2>BSc (Hons) Computer Science with Management</h2>
+        <div className="edu-meta">King’s College London · Sep 2023 – Jul 2026</div>
+        <p><strong>First-class honours, with distinction.</strong></p>
+        <p>Key modules included Machine Learning, Software Engineering, Databases, Operating Systems,
+          International Business, Money and Banking, and Business Strategy.</p>
+      </article>
+    </>
+  );
+}
 
-            <article className="milestone ms-confetti" style={{ '--ms': 'var(--c-red)' }}>
-              <div className="ms-year">’23–’26</div>
-              <div className="entry ms-body">
-                <h3>BSc (Hons) Computer Science with Management — King's College London</h3>
-                <div className="meta">Sep 2023 – Jul 2026 · First-class honours, with distinction 🎉</div>
-                <p>
-                  Key modules: Machine Learning, Software Engineering, Databases, Operating Systems,
-                  International Business, Money and Banking, Business Strategy.
-                </p>
-                <p>
-                  Dissertation: a React Native news app with fully on-device summarisation — MiniLM
-                  embeddings and a modular ranking pipeline (relevance, position bias, MMR, adjacency)
-                  through ONNX Runtime, with a custom tokenizer, offline caching, and full Jest coverage.
-                </p>
-                <p>
-                  Student Representative for the course; mentored 75 first-year students as an
-                  Executive Engagement Associate.
-                </p>
-              </div>
-            </article>
+export default function Education() {
+  const main = useRef(null);
+  const { stage, current, stacked, reduced, loadCard, goTo } = useEducationScrolly(main);
+  const last = current === chapters.length - 1;
+  const poster = <img src={import.meta.env.BASE_URL + 'assets/education-books.webp'} alt="" />;
 
+  return (
+    <main id="main-content" tabIndex="-1" ref={main} className={`education${stacked ? ' is-stacked' : ''}`}>
+      <h1 className="sr-only">Education</h1>
+      <div className="edu-stage">
+        <div className="edu-scene">
+          <div className="edu-art" aria-hidden="true">
+            {stacked ? poster : (
+              <RendererBoundary fallback={poster} loading={poster}>
+                <BookStack stage={stage} />
+              </RendererBoundary>
+            )}
           </div>
-
-          <aside className="edu-side" aria-label="KCL student card">
-            <div className="lanyard-wrap edu-lanyard">
-              {window.matchMedia('(prefers-reduced-motion: reduce)').matches ? <StaticCard /> : (
-                <RendererBoundary fallback={<StaticCard />}>
-                  <Lanyard />
-                </RendererBoundary>
-              )}
-            </div>
+          <Chapters />
+          <aside className="edu-id" aria-label="KCL student card">
+            {reduced ? <StaticCard /> : loadCard && (
+              <RendererBoundary fallback={<StaticCard />} loading={<StaticCard />}>
+                <Lanyard />
+              </RendererBoundary>
+            )}
           </aside>
         </div>
-      </section>
+        {!stacked && (
+          <div className="edu-controls">
+            <button className="edu-next" onClick={() => goTo(last ? 0 : current + 1)}>
+              {last ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
+              {last ? 'Back to top' : 'Scroll to explore'}
+            </button>
+            <div className="edu-index" role="group" aria-label="Education chapters">
+              {chapters.map((label, i) => (
+                <button key={label} aria-label={label} title={label} onClick={() => goTo(i)}
+                  aria-current={i === current ? 'step' : undefined} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </main>
   );
 }

@@ -9,6 +9,7 @@ const SELECTORS = [
   '.quick-links a',
   '.project .links a',
   '.rail button',
+  '.edu-controls button', // LOCAL PATCH: include the Education chapter controls.
   '.contact-links a',
   '.skill-evidence a',
   '.skills-controls button:enabled'

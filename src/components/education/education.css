@@ -1,0 +1,196 @@
+.education {
+  --edu-top: 76px;
+  --edu-bottom: 78px;
+  --vertical: 0;
+  /* Two turns, each just under a viewport of native scrolling. */
+  height: calc(100dvh + 192svh);
+  overflow-anchor: none;
+}
+.edu-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  padding-top: var(--edu-top);
+}
+.edu-scene, .edu-controls {
+  width: min(86%, 1340px);
+  margin-inline: auto;
+  position: relative;
+}
+.edu-scene { height: calc(100% - var(--edu-bottom)); }
+.edu-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(66%, 100dvh);
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.edu-art :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.edu-copy {
+  width: 43%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  scroll-margin-top: calc(var(--edu-top) + 12px);
+}
+.edu-school { opacity: 1; }
+.edu-foundation { right: 0; }
+.edu-year {
+  font-size: clamp(82px, min(10vw, 16dvh), 158px);
+  font-weight: 750;
+  letter-spacing: -.062em;
+  line-height: .93;
+  margin: 0 0 clamp(16px, 3dvh, 32px) -.045em;
+  color: var(--c-orange);
+}
+.edu-foundation .edu-year { color: var(--c-green); }
+.edu-degree .edu-year { color: var(--c-red); }
+.edu-copy h2 {
+  margin: 0 0 .36em -.04em;
+  font-size: clamp(34px, min(4.3vw, 7.1dvh), 68px);
+  font-weight: 700;
+  letter-spacing: -.054em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.edu-degree h2 { font-size: clamp(28px, min(3.55vw, 5.55dvh), 54px); }
+.edu-meta {
+  font: 500 clamp(12px, 1.04vw, 15px)/1.55 var(--mono);
+  margin-bottom: clamp(16px, 2.6dvh, 26px);
+  letter-spacing: -.02em;
+}
+.edu-copy p {
+  font-size: clamp(16px, min(1.4vw, 2.35dvh), 21px);
+  max-width: 30em;
+  line-height: 1.54;
+  letter-spacing: -.012em;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+.edu-copy strong { color: var(--text); font-weight: 650; }
+.edu-copy p + p { margin-top: .5em; }
+.edu-id {
+  --id-clearance: var(--edu-top);
+  position: absolute;
+  width: 28%;
+  left: 29%;
+  top: calc(-1 * var(--edu-top));
+  opacity: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.edu-id:not([inert]) .lanyard-grip { pointer-events: auto; }
+.edu-id .lanyard-canvas.is-dragging { pointer-events: auto; }
+.education:not(.is-stacked) .lanyard-fallback {
+  top: 49%;
+  height: 31%;
+  width: auto;
+}
+
+/* Chapter shortcuts keep the same reading stops as wheel and touch scrolling. */
+.edu-controls {
+  height: var(--edu-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+}
+.edu-controls button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--text);
+  background: none;
+  min-height: 44px;
+  font: 13px var(--mono);
+}
+.edu-controls button:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
+.edu-next { display: flex; align-items: center; gap: 12px; }
+.edu-next svg {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  padding: 8px;
+  stroke-width: 1.6;
+}
+.edu-next:hover svg { border-color: var(--c-red); color: var(--c-red); }
+.edu-index { display: flex; }
+.edu-index button { display: grid; place-items: center; width: 44px; }
+.edu-index button::after {
+  content: '';
+  background: var(--text-dim);
+  opacity: .34;
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+}
+.edu-index button:is([aria-current], :hover)::after { opacity: 1; background: var(--c-red); }
+.edu-index button:nth-child(1):is([aria-current], :hover)::after { background: var(--c-orange); }
+.edu-index button:nth-child(2):is([aria-current], :hover)::after { background: var(--c-green); }
+
+@media (max-width: 1080px) {
+  .edu-scene, .edu-controls { width: 91%; }
+  .edu-degree p { font-size: 16px; }
+}
+@media (max-height: 720px) {
+  .education { --edu-bottom: 58px; }
+  .edu-controls { padding-bottom: 4px; }
+  .edu-copy p { font-size: 16px; line-height: 1.45; }
+  .edu-meta { margin-bottom: 14px; }
+}
+@media (max-width: 799px), (max-aspect-ratio: 10/11) {
+  .education { --vertical: 1; --edu-bottom: 64px; }
+  .edu-controls, .edu-scene { width: min(88%, 570px); }
+  .edu-art { width: 108%; }
+  .edu-copy { width: 100%; top: auto; transform: none; }
+  .edu-year { font-size: clamp(52px, min(17vw, 8.5dvh), 92px); margin-bottom: 12px; }
+  .edu-copy h2 { font-size: clamp(28px, min(8.35vw, 4.8dvh), 44px); margin-bottom: 10px; }
+  .edu-degree h2 { font-size: clamp(24px, min(6.9vw, 3.9dvh), 36px); }
+  .edu-copy p { font-size: clamp(15px, 3.9vw, 18px); line-height: 1.47; }
+  .edu-meta { font-size: 12px; margin-bottom: 12px; }
+  .edu-id { left: var(--id-left); width: var(--id-width); }
+  .edu-controls { padding-bottom: 0; }
+  .edu-controls button { font-size: 12px; }
+  .edu-index button { width: clamp(30px, 10vw, 44px); }
+  .edu-index button::after { width: 76%; }
+  .edu-next { gap: 7px; }
+  .edu-next svg { width: 30px; height: 30px; padding: 6px; }
+}
+
+/* Natural document flow for reduced motion and windows too short for the copy. */
+.education.is-stacked, .is-stacked .edu-scene { height: auto; }
+.is-stacked .edu-stage { position: relative; height: auto; }
+.is-stacked .edu-copy, .is-stacked .edu-id, .is-stacked .edu-art {
+  position: relative;
+  inset: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  margin-inline: auto;
+}
+.is-stacked .edu-copy { margin-bottom: 58px; }
+.is-stacked .edu-art { width: min(92%, 42svh, 450px); }
+.is-stacked .edu-id { --id-clearance: 0px; height: 340px !important; width: min(100%, 460px); }
+.is-stacked .lanyard-fallback { max-height: 88%; width: auto; }
+.is-stacked .edu-controls { display: none; }
+@media (min-width: 800px) and (aspect-ratio > 10/11) {
+  .is-stacked .edu-scene { padding-block: 5vh; }
+  .is-stacked .edu-copy { margin-left: 0; }
+  .is-stacked .edu-art, .is-stacked .edu-id {
+    position: absolute;
+    right: 0 !important;
+    width: 51%;
+  }
+  .is-stacked .edu-art { top: 0 !important; }
+  .is-stacked .edu-id { bottom: 0 !important; }
+}

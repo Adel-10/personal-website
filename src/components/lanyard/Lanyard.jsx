@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createBounds, contain } from './bounds.js';
 import {
   makeFrontCanvas, makeBackCanvas, makeStrapCanvas,
   makeFrontCanvasWith, makeBackCanvasWith, KCL_RED
@@ -40,7 +41,7 @@ export default function Lanyard() {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(28, host.clientWidth / host.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(23, host.clientWidth / host.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 22);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -54,20 +55,23 @@ export default function Lanyard() {
     scene.add(dir);
 
     // ---------- rope (verlet) ----------
-    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(28 / 2)) * camera.position.z;
-    const anchor = new THREE.Vector3(0, visH / 2 * 1.03, 0);
+    const cardW = 1.75, cardH = 2.7, depth = 0.05, rad = 0.14;
+    const ringRadius = .11, wire = .028, strapRadius = .065;
+    const bounds = createBounds(camera, {
+      width: cardW, height: cardH, depth: depth + .004, ringRadius: ringRadius + wire, strapRadius
+    });
+    const anchor = new THREE.Vector3(0, bounds.halfH, 0);
     const N = 7;
-    const ropeLen = visH * 0.42;
-    const seg = ropeLen / (N - 1);
+    const ropeLen = 2 * bounds.halfH * .33;
+    let length = ropeLen;
     const pts = [], prev = [];
     for (let i = 0; i < N; i++) {
-      const p = new THREE.Vector3(anchor.x + i * 0.03, anchor.y - i * seg, 0);
-      pts.push(p); prev.push(p.clone().add(new THREE.Vector3(0.02 * i, 0, 0)));
+      const p = new THREE.Vector3(anchor.x, anchor.y - i * ropeLen / (N - 1), 0);
+      pts.push(p); prev.push(p.clone());
     }
     const GRAVITY = -40; // matches the react-bits demo's gravity
 
     // ---------- card ----------
-    const cardW = 1.75, cardH = 2.7, depth = 0.05, rad = 0.14;
     const shape = new THREE.Shape();
     const hw = cardW / 2, hh = cardH / 2;
     shape.moveTo(-hw + rad, -hh);
@@ -108,16 +112,22 @@ export default function Lanyard() {
     });
 
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.11, 0.028, 12, 32),
+      new THREE.TorusGeometry(ringRadius, wire, 12, 32),
       new THREE.MeshPhysicalMaterial({ color: 0xd8d8de, metalness: 1, roughness: 0.28 })
     );
 
     const cardGroup = new THREE.Group();
     const cardBody = new THREE.Group();
     cardBody.add(body, front, back);
-    cardBody.position.y = -(0.13 + cardH / 2);
+    cardBody.position.y = -(ringRadius + wire + cardH / 2);
     cardGroup.add(ring, cardBody);
     scene.add(cardGroup);
+    function fitCard() {
+      const clearance = parseFloat(getComputedStyle(host).getPropertyValue('--id-clearance')) || 0;
+      cardGroup.scale.setScalar(bounds.resize(host.clientHeight, clearance));
+      bounds.orient(cardGroup);
+    }
+    fitCard();
 
     // ---------- strap ----------
     const strapTex = srgb(new THREE.CanvasTexture(makeStrapCanvas()));
@@ -126,8 +136,18 @@ export default function Lanyard() {
     const strapMat = new THREE.MeshStandardMaterial({ map: strapTex, roughness: 0.7 });
     let strapMesh = null;
     function rebuildStrap() {
-      const curve = new THREE.CatmullRomCurve3(pts);
-      const geo = new THREE.TubeGeometry(curve, 24, 0.065, 8, false);
+      // Quadratic spans stay inside their control points' convex hull.
+      // A Catmull-Rom spline can overshoot a wall between two bounded nodes.
+      const curve = new THREE.CurvePath();
+      let start = anchor;
+      for (let i = 1; i < N - 1; i++) {
+        const end = i === N - 2 ? pts[i + 1] : pts[i].clone().lerp(pts[i + 1], .5);
+        const span = new THREE.QuadraticBezierCurve3(start, pts[i], end);
+        span.arcLengthDivisions = 8;
+        curve.add(span);
+        start = end;
+      }
+      const geo = new THREE.TubeGeometry(curve, 24, strapRadius, 8, false);
       if (strapMesh) {
         strapMesh.geometry.dispose();
         strapMesh.geometry = geo;
@@ -170,6 +190,7 @@ export default function Lanyard() {
       if (holding || e.button !== 0) return;
       setPointer(e);
       if (e.target === handle || raycaster.intersectObject(cardGroup, true).length) {
+        e.preventDefault();
         raycaster.ray.intersectPlane(dragPlane, hit);
         grabOffset.copy(pts[N - 1]).sub(hit);
         holding = true;
@@ -183,9 +204,13 @@ export default function Lanyard() {
       if (e.pointerId !== dragId) return;
       setPointer(e);
       if (raycaster.ray.intersectPlane(dragPlane, hit)) {
-        // card follows the pointer exactly (kinematic while held, like the demo);
-        // the rope stretches and snaps back naturally on release
-        pts[N - 1].copy(hit).add(grabOffset);
+        // Keep the grabbed pose and stop at its first contact with a wall.
+        // Never turn cursor travel beyond the wall into release velocity.
+        const last = pts[N - 1];
+        prev[N - 1].copy(last);
+        last.copy(hit).add(grabOffset);
+        contain(last, prev[N - 1], bounds.card);
+        length = Math.max(ropeLen, last.distanceTo(anchor));
         wake();
       }
     }
@@ -208,10 +233,14 @@ export default function Lanyard() {
     // ---------- simulation ----------
     const tmp = new THREE.Vector3();
     function step(h) {
+      // Retract a stretched strap over time. An instantaneous length reset
+      // would launch the card across the box on the next Verlet step.
+      if (!holding) length = Math.max(ropeLen, length - 9 * h);
+      const seg = length / (N - 1);
       for (let i = 1; i < N; i++) {
         if (holding && i === N - 1) continue;
         const p = pts[i], q = prev[i];
-        tmp.copy(p).sub(q).multiplyScalar(0.99); // velocity + light damping
+        tmp.copy(p).sub(q).multiplyScalar(0.99).clampLength(0, 10 * h);
         q.copy(p);
         p.add(tmp);
         p.y += GRAVITY * h * h;
@@ -232,7 +261,8 @@ export default function Lanyard() {
             b.addScaledVector(tmp, -diff * 0.5);
           }
         }
-        pts[0].copy(anchor);
+        for (let i = 1; i < N - 1; i++) contain(pts[i], prev[i], bounds.strap);
+        contain(pts[N - 1], prev[N - 1], bounds.card);
       }
     }
 
@@ -243,7 +273,6 @@ export default function Lanyard() {
     let lastFrameTime = null;
     let settledFor = 0;
     let swayY = 0;
-    const lastPos = pts[N - 1].clone();
     const previousFrame = pts.map(point => point.clone());
 
     function canRender() {
@@ -286,17 +315,20 @@ export default function Lanyard() {
       // two half-timestep substeps for stability (no artificial forces — the card
       // hangs perfectly still when settled, like the react-bits demo)
       step(dt / 2); step(dt / 2);
-      rebuildStrap();
-
       const last = pts[N - 1];
-      const d = tmp.copy(last).sub(pts[N - 2]).normalize();
+      if (holding) {
+        prev[N - 1].copy(last);
+      } else {
+        const d = tmp.copy(last).sub(pts[N - 2]);
+        const rotZ = Math.atan2(d.x, -d.y);
+        const vx = last.x - previousFrame[N - 1].x;
+        swayY += (THREE.MathUtils.clamp(-vx * 5, -1.1, 1.1) - swayY) * .1;
+        cardGroup.rotation.set(0, swayY, rotZ);
+        bounds.orient(cardGroup);
+        contain(last, prev[N - 1], bounds.card);
+      }
       cardGroup.position.copy(last);
-      const rotZ = Math.atan2(d.x, -d.y);
-      // yaw follows horizontal velocity only (reads as physical swing; decays to zero at rest)
-      const vx = last.x - lastPos.x;
-      lastPos.copy(last);
-      swayY += (THREE.MathUtils.clamp(-vx * 5, -1.1, 1.1) - swayY) * 0.1;
-      cardGroup.rotation.set(0, swayY, rotZ);
+      rebuildStrap();
 
       // Require a quiet stretch so a brief pause at the top of a swing keeps moving.
       const maxDisplacement = 0.08 * dt;
@@ -326,8 +358,9 @@ export default function Lanyard() {
       if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      fitCard();
       renderer.setSize(w, h);
-      requestFrame();
+      wake();
     });
     ro.observe(host);
 
