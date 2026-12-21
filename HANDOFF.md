@@ -2,6 +2,49 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v52 (Home well accents)
+
+- Lagoon now shares Upwell’s lavender ribbon and uses pink `#F073B9` at the
+  lower left. Sunset’s lower left is orange `#FC751C`.
+
+---
+
+# Portfolio handoff notes — v51 (Slower Home ripples)
+
+- Extended each ripple from 1.5 to 1.9 seconds so the colour change is easier
+  to follow. The crest and colour travel together. All three palettes are unchanged.
+
+---
+
+# Portfolio handoff notes — v50 (Colour-carrying ripples)
+
+- Each Home ripple leaves a new palette behind its crest. The cycle goes from
+  Upwell to teal and cobalt, then rose and amber, then back to Upwell.
+- Compared desktop and portrait renders at matching times. Verified the colour
+  starts at the click, covers the well and settles correctly after 3 and 16 clicks.
+
+---
+
+# Portfolio handoff notes — v49 (Home ripples)
+
+- Clicks and taps on the well create a local surface ripple and highlight.
+  The colour bands move independently of the ripple. The camera and scroll path are unchanged.
+
+---
+
+# Portfolio handoff notes — v48 (Home gravity well)
+
+- Added a first-visit Home entrance with the Upwell colours, mouse orbit, click
+  and tap ripples, and a scrolling dive. The normal robot hero is unchanged.
+  A fresh tab at the site root can replay the entrance.
+- Verified the production build with local Vercel headers, phone and desktop
+  layouts, scroll reversal, the arrow, keyboard access, direct links, refreshes,
+  return navigation, reduced motion, blocked storage and WebGL failures.
+- Spline logs a multiple-Three.js warning after the well. Local instrumentation
+  confirmed the well's WebGL context was released before the robot initialized.
+
+---
+
 # Portfolio handoff notes — v47 (Experience gravity)
 
 - Replaced the ribbon and horizontal sections with separate Professional and

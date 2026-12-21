@@ -5,6 +5,7 @@ import CoolModeZone from './components/CoolModeZone.jsx';
 import RouteMetadata from './components/RouteMetadata.jsx';
 import Home from './pages/Home.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import HomeEntrance from './components/intro/HomeEntrance.jsx';
 
 // Keep Home in the initial bundle; fetch every other page only when it is visited.
 const Projects = lazy(() => import('./pages/Projects.jsx'));
@@ -65,13 +66,15 @@ export default function App() {
 
   return (
     <HashRouter>
-        <ScrollToTop />
-        <RouteMetadata />
+      <ScrollToTop />
+      <RouteMetadata />
+      <HomeEntrance>
         <div className="ambient" aria-hidden="true" />
         <CoolModeZone />
         <a className="skip-link" href="#main-content" onClick={skipToMain}>Skip to main content</a>
         <Nav />
         <RouteContent />
+      </HomeEntrance>
     </HashRouter>
   );
 }

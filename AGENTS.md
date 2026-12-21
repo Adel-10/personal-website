@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v47). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v52). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-20**.
+Last updated on **2026-12-21**.
 
 ---
 
@@ -59,7 +59,10 @@ These are explicit decisions Adel made during development.
 **Visual**
 
 1. **"Birthday" palette.** The base is off-white "cake" and the accents are six vibrant
-   "candle" colors (table in §8).
+   "candle" colors (table in §8). The one-time Home entrance opens with the
+   original Upwell navy, cyan, crimson and violet colours. Its ripples cycle
+   through Lagoon (teal and cobalt with lavender and pink accents) and
+   Sunset (orange and amber), then back to Upwell.
 2. **No gradients on elements.** Each element wears exactly ONE candle color. Variety comes
    from giving *different elements different candles*. Never use a multi-stop gradient on
    text, bars or borders. (`--grad` was deleted deliberately.)
@@ -106,7 +109,7 @@ These are explicit decisions Adel made during development.
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
 | gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects scroll effects |
-| three 0.180 | Experience spheres, Education books, graduation cap and lanyard, Grid Scan, offline Contact video export |
+| three 0.180 | Home gravity well, Experience spheres, Education books, graduation cap and lanyard, Grid Scan, offline Contact video export |
 | postprocessing | Retained Hyperspeed component, unused on current routes |
 | matter-js | Retained FallingText component, unused on current routes |
 | @splinetool/react-spline + runtime | 3D robot on Home |
@@ -133,6 +136,7 @@ src/
     RouteMetadata.jsx      Per-route title, description, canonical and social metadata
     backgrounds/           Vendored React Bits: GridScan, DotGrid, Hyperspeed
     text/                  React Bits text effect ports: DecryptedText, FallingText, CurvedLoop
+    intro/                 Home session check, scroll-driven Three.js gravity well and shaders
     education/             Three.js book stack, cap, camera poses and Education CSS
     experience/            Three.js sphere rendering, physics, interaction and Experience CSS
     lanyard/               Custom Three.js lanyard (Lanyard.jsx, bounds.js, kclTextures.js)
@@ -151,7 +155,7 @@ src/
   useEducationScrolly.js   Education camera orbit, chapter transitions and lanyard entrance
   useExperienceScrolly.js  Experience hero and role measurements, scroll progress and navigation
 public/
-  assets/                  Project figures, robot, books, Experience and Contact posters (WebP), Contact videos (MP4)
+  assets/                  Project figures, well, robot, books, Experience and Contact posters (WebP), Contact videos (MP4)
   assets/fonts/            Roboto Regular WOFF2 for the Home name and its OFL license
   assets/lanyard/          wordmark.webp (front), crest.webp (back): KCL images from Adel
   favicon.svg              Solid-red, single-candle favicon
@@ -171,7 +175,7 @@ legacy/                    Old single-file v2 site, kept for reference
 - **SectionBackground:** each background is its own lazy chunk. It mounts only while within
   ±25% of the viewport, so at most about two WebGL contexts are alive at once. It skips
   animation under reduced motion. DotGrid uses a 2D canvas.
-- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, robot, spheres, books and lanyard
+- **RendererBoundary:** a shared WebGL 2 check gates the 3D banners, well, robot, spheres, books and lanyard
   before their lazy imports run. Each renderer handles React errors and canvas context
   loss locally. Banners fall back to page color, Home and Experience to posters, and Education to
   a book poster and static card. DotGrid has the same error isolation and skips the WebGL check.
@@ -202,7 +206,22 @@ legacy/                    Old single-file v2 site, kept for reference
 
 ## 6. Pages
 
-### Home (`sections/Hero.jsx`)
+### Home (`components/intro/`, `sections/Hero.jsx`)
+
+- **First visit.** `HomeEntrance` wraps the navigation and routes. Only a direct
+  Home entry at the start of a tab session shows the well. The first visit sets
+  `portfolio:entered` in sessionStorage, including visits to other routes. Refreshes
+  and subsequent in-app navigation skip it. Open the root in a fresh tab to replay.
+- **Motion.** The locally rendered funnel uses custom vertex and fragment shaders.
+  Pointer movement orbits the view. Each click or tap sends the next palette
+  outward from the point of contact. Each ripple lasts 1.9 seconds.
+  Overlapping waves apply in click order.
+  Only “(click)” and a down arrow appear over the scene.
+  A separate scroll area drives a reversible quadratic camera path. The last 8% of
+  travel completes automatically. The arrow starts the dive and Escape skips it.
+- **Handoff.** The well releases its renderer and WebGL context before the robot starts.
+  Reduced motion, blocked session storage, WebGL failure and context loss go directly
+  to Home. `well.webp` and `well-portrait.webp` cover the initial scene load.
 
 - Two-column `wrap-wide` grid.
 - **Left:** kicker "ML/AI Engineer · Bahrain", static name in self-hosted Roboto Regular
@@ -339,6 +358,7 @@ legacy/                    Old single-file v2 site, kept for reference
 | DecryptedText, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
 | SplineScene | 21st.dev (serafim/splite) | Tailwind → CSS; error boundary; `onLoad` forwarded for the Home poster handoff |
 | Cool Mode | Magic UI MCP | Single delegated listener |
+| Home entrance | [Upwell · Gravity Well by Unicorn Studio](https://www.unicorn.studio/remix/UJ9q7YTp9uPctnqRtQIv) visual reference | Original Three.js geometry, currents, surface ripples and scroll-controlled dive |
 | Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |
 | Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
 | Education books and cap | Original, with [Laocoon](https://www.getlayers.ai/layer/laocoon) as a motion reference | Procedural Three.js model and reversible camera orbit |
