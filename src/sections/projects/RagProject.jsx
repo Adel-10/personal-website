@@ -3,7 +3,7 @@ import ProjectSection from '../../components/ProjectSection.jsx';
 export default function RagProject() {
   return (
     <ProjectSection id="project-rag">
-      <h3>Bilingual RAG over Bahrain's labour authority (LMRA)</h3>
+      <h2 id="project-title">Bilingual RAG over Bahrain's labour authority (LMRA)</h2>
       <div className="tagline">Cross-lingual retrieval + cite-or-abstain guardrails over official English/Arabic government content</div>
       <div className="links">
         <a href="https://github.com/Adel-10/lmra-bilingual-rag" target="_blank" rel="noopener noreferrer">github.com/Adel-10/lmra-bilingual-rag →</a>
@@ -11,15 +11,15 @@ export default function RagProject() {
 
       <div className="bigstats">
         <div className="bigstat">
-          <span className="num" data-count="33" data-suffix="/33">33/33</span>
+          <span className="num">33/33</span>
           <span className="lbl">retrieval hit@6, main eval</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="0.781" data-decimals="3">0.781</span>
+          <span className="num">0.781</span>
           <span className="lbl">mean cosine, parallel EN↔AR pairs</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="6" data-suffix="/6">6/6</span>
+          <span className="num">6/6</span>
           <span className="lbl">abstained on out-of-corpus questions</span>
         </div>
       </div>
@@ -32,7 +32,7 @@ export default function RagProject() {
         instead of guessing.
       </p>
 
-      <h4>Architecture</h4>
+      <h3>Architecture</h3>
       <pre>{`crawl (manifest-driven, EN+AR) → extract (deterministic, structure-preserving)
   → chunk (section-aware, tables atomic) → embed (`}<span className="hl">BGE-M3</span>{`, shared EN/AR space)
   → retrieve (bilingual query expansion, exact cosine via one matmul)
@@ -63,7 +63,7 @@ export default function RagProject() {
         model's own refusal.
       </p>
 
-      <h4>Evaluation — 39 cases, LLM-judged faithfulness</h4>
+      <h3>Evaluation — 39 cases, LLM-judged faithfulness</h3>
       <div className="tablewrap">
         <table>
           <tbody>
@@ -101,7 +101,7 @@ export default function RagProject() {
         </figure>
       </div>
 
-      <h4>Stack</h4>
+      <h3>Stack</h3>
       <p>
         Python, BGE-M3 embeddings via sentence-transformers, and the Anthropic API: Claude Haiku translates
         questions, and Claude Sonnet answers them and grades faithfulness. The rest is FastAPI, a single-file

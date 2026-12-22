@@ -3,7 +3,7 @@ import ProjectSection from '../../components/ProjectSection.jsx';
 export default function CiK8sProject() {
   return (
     <ProjectSection id="project-cik8s">
-      <h3>ci-k8s — CI/CD pipeline to Kubernetes</h3>
+      <h2 id="project-title">ci-k8s — CI/CD pipeline to Kubernetes</h2>
       <div className="tagline">Jenkins → Docker → Kubernetes: a service shipped the way ops teams ship</div>
       <div className="links">
         <a href="https://github.com/Adel-10/ci-k8s" target="_blank" rel="noopener noreferrer">github.com/Adel-10/ci-k8s →</a>
@@ -11,15 +11,15 @@ export default function CiK8sProject() {
 
       <div className="bigstats">
         <div className="bigstat">
-          <span className="num" data-count="3">3</span>
+          <span className="num">3</span>
           <span className="lbl">pipeline stages — Jenkins → Docker → K8s</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="2">2</span>
+          <span className="num">2</span>
           <span className="lbl">replicas behind a Service</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="2">2</span>
+          <span className="num">2</span>
           <span className="lbl">probes — readiness + liveness</span>
         </div>
       </div>
@@ -31,7 +31,7 @@ export default function CiK8sProject() {
         demonstrated end to end.
       </p>
 
-      <h4>Stack</h4>
+      <h3>Stack</h3>
       <p>Node.js, Docker, Jenkins, Kubernetes (Deployments, Services, probes).</p>
     </ProjectSection>
   );

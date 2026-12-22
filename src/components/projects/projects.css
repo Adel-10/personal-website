@@ -1,0 +1,286 @@
+/* One hand of parallel glass plates, staggered to expose the right edges. */
+.projects-page {
+  min-height: 100svh;
+  padding: 94px 0 40px;
+  display: grid;
+  place-items: center;
+}
+.projects-stage {
+  position: relative;
+  width: min(90vw, 159svh, 1540px);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.projects-stage h1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font: 400 7.25cqw/1 "Hero Roboto", var(--sans);
+  letter-spacing: -.065em;
+}
+.projects-stage h1 span { color: var(--c-red); }
+.deck-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font: 500 clamp(13px, 1.16cqw, 18px)/1.4 var(--mono);
+  letter-spacing: -.03em;
+}
+.deck-hint svg { width: 1.5em; height: 1.5em; stroke-width: 1.6; color: var(--text); }
+.project-deck {
+  position: relative;
+  height: clamp(44cqw, 100svh - 134px, 52cqw);
+  isolation: isolate;
+}
+.plate-slot {
+  --step: calc(var(--i) / var(--steps));
+  position: absolute;
+  width: 34%;
+  left: calc(var(--step) * 66%);
+  top: calc(6cqw + (1 - var(--step)) * 16cqw);
+  height: calc(100% - 28cqw);
+  z-index: calc(var(--steps) - var(--i));
+  pointer-events: none;
+}
+.project-plate {
+  --lift: 0px;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 5%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(var(--lift)) perspective(1700px) rotateY(-30deg) skewY(11deg);
+}
+.project-plate, .plate-copy { container-type: size; }
+.project-plate[data-away="true"] { opacity: 0; pointer-events: none; }
+.plate-face {
+  --edge: color-mix(in srgb, var(--pc) 74%, var(--text));
+  --tint: 46%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 4cqw;
+  background: color-mix(in srgb, var(--pc) var(--tint), transparent);
+  border: 1px solid rgb(255 255 255 / .86);
+  box-shadow:
+    inset 1px 1px 1px 1px rgb(255 255 255 / .55),
+    inset -3px -3px 6px rgb(255 255 255 / .4),
+    inset 0 0 7cqw color-mix(in srgb, var(--pc) 44%, transparent),
+    1px 1px 0 var(--edge),
+    2px 2px 1px color-mix(in srgb, var(--pc) 76%, transparent),
+    4px 4px 0 rgb(255 255 255 / .7),
+    5px 5px 1px color-mix(in srgb, var(--edge) 62%, transparent),
+    0 5cqw 8cqw -4cqw color-mix(in srgb, var(--edge) 52%, transparent);
+  -webkit-backdrop-filter: blur(9px) saturate(1.35);
+  backdrop-filter: blur(9px) saturate(1.35);
+  text-align: right;
+  user-select: none;
+}
+.plate-face::before, .plate-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plate-face::before {
+  background: rgb(255 255 255 / .17);
+  clip-path: polygon(0 0, 74% 0, 33% 100%, 0% 100%);
+}
+.plate-face::after {
+  background: rgb(255 255 255 / .22);
+  clip-path: polygon(79% 0, 82% 0, 41% 100%, 38% 100%);
+}
+.plate-index, .plate-title, .plate-face .plate-art {
+  position: absolute;
+  right: 5.6cqw;
+  width: 42cqw;
+}
+.plate-index {
+  top: 6cqh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 clamp(13px, 3.8cqw, 20px)/1 var(--mono);
+}
+.plate-index svg { width: 1.32em; height: 1.32em; stroke-width: 1.7; }
+.plate-face .plate-art {
+  width: min(55cqw, 54cqh);
+  top: 44%;
+  right: 3cqw;
+  transform: translateY(-50%);
+  color: white;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--edge) 34%, transparent));
+}
+.plate-title {
+  bottom: 7cqh;
+  font: 600 clamp(16px, 5.6cqw, 30px)/1.09 var(--sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.project-plate:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
+.project-plate:focus-visible .plate-face,
+.project-plate:active .plate-face { --tint: 68%; }
+@media (hover: hover) {
+  .project-plate:hover .plate-face { --tint: 67%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-plate { transition: transform .32s cubic-bezier(.2,.78,.23,1); }
+  .plate-face { transition: background-color .25s; }
+  .plate-face::after { transition: transform .45s; }
+  .plate-index svg { transition: transform .3s; }
+  .project-plate:focus-visible { --lift: -1.65vw; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-plate:hover { --lift: clamp(-30px, -1.65vw, -14px); }
+  /* Keep the original lower edge clickable as the plate rises. */
+  .project-plate:hover::after {
+    content: ""; position: absolute; top: 100%; left: 0; right: 0; height: calc(-1 * var(--lift));
+  }
+  .project-plate:hover .plate-face::after { transform: translateX(-18%); }
+  .project-plate:hover .plate-index svg { transform: translate(12%, -12%); }
+}
+
+/* On narrow screens expose a horizontal band on each plate instead. */
+@media (max-width: 960px), (max-aspect-ratio: 1/1), (max-height: 580px) {
+  .projects-page { padding: 90px 0 24px; }
+  .projects-stage { width: min(87vw, 650px); }
+  .projects-stage h1 { position: static; font-size: clamp(45px, 12.5cqw, 76px); }
+  .deck-hint { position: static; justify-content: center; margin-top: 28px; }
+  .project-deck {
+    --band: clamp(72px, (100svh - 262px) / (var(--steps) + 1.7), 135px);
+    height: calc(var(--band) * (var(--steps) + 1.7));
+    margin-top: clamp(26px, 5cqw, 44px);
+  }
+  .plate-slot {
+    width: 94%;
+    height: calc(var(--band) * 1.7);
+    left: calc(6% * var(--step));
+    top: calc(var(--band) * var(--i));
+    z-index: var(--i);
+  }
+  .project-plate { transform: translateY(var(--lift)) perspective(950px) rotateX(-12deg) skewY(-3deg); }
+  .plate-face { border-radius: min(5cqw, 21px); }
+  .plate-title {
+    left: 15cqw; right: auto; width: 54cqw;
+    bottom: auto; top: 29%; transform: translateY(-50%);
+    font-size: clamp(16px, 5.6cqw, 25px);
+    text-align: left;
+  }
+  .plate-index {
+    top: 29%; transform: translateY(-50%); left: 4cqw; right: auto;
+    width: 92cqw; font-size: clamp(11px, 3.9cqw, 16px);
+  }
+  .plate-face .plate-art { top: 29%; right: 11cqw; width: min(18cqw, 51cqh); }
+  .plate-face::before { clip-path: polygon(0 0, 74% 0, 48% 100%, 0 100%); }
+  .plate-face::after { clip-path: polygon(77% 0, 80% 0, 54% 100%, 51% 100%); }
+}
+
+/* Modal stays in the top layer while the selected plate travels both ways. */
+html:has(.project-dialog[open]) { overflow: hidden; }
+.project-dialog {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  position: fixed; inset: 0;
+  margin: 0; padding: 0;
+  overflow: clip;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+}
+.project-dialog[open] { display: grid; place-items: center; }
+.project-dialog::backdrop { background: transparent; }
+.deck-shade {
+  position: absolute; inset: 0;
+  background: rgb(36 31 46 / .31);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  pointer-events: none;
+}
+.project-sheet {
+  position: relative;
+  width: min(88vw, 1040px);
+  height: min(84dvh, 950px);
+  --ink: color-mix(in srgb, var(--pc) 44%, var(--text));
+}
+.plate-copy {
+  position: absolute; inset: 0;
+  transform-origin: left top;
+  opacity: 0;
+  pointer-events: none;
+}
+.project-paper {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--pc) 4%, #fffcf7);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  overflow: hidden;
+  border: 1px solid var(--glass-highlight);
+  box-shadow: var(--shadow), 0 30px 100px rgb(36 31 46 / .15);
+}
+.paper-bar {
+  display: flex; align-items: center; gap: 14px;
+  flex: none;
+  padding: 13px clamp(18px, 4%, 44px);
+  background: color-mix(in srgb, var(--pc) 34%, #fffcf7);
+  font: 600 clamp(14px, 1.45vw, 20px)/1.15 var(--sans);
+  letter-spacing: -.025em;
+}
+.paper-bar .plate-art { color: var(--ink); width: 46px; flex: none; stroke-width: 2.7; }
+.paper-bar span { font: 500 14px/1 var(--mono); color: var(--ink); }
+.paper-bar button {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; margin-left: auto;
+  background: rgb(255 255 255 / .58);
+  color: inherit; border-radius: 50%; border: 1px solid var(--glass-border);
+  cursor: pointer; flex: none;
+}
+.paper-bar button:hover { background: white; }
+.paper-bar button svg { width: 21px; }
+.paper-body {
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  min-height: 0;
+  padding: clamp(22px, 4vw, 50px) clamp(20px, 6%, 70px);
+  scrollbar-color: var(--ink) transparent;
+  scrollbar-width: thin;
+}
+.paper-body:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.project { overflow-wrap: anywhere; }
+.project h2 {
+  max-width: 24em;
+  font: 500 clamp(26px, 3.05vw, 44px)/1.1 "Hero Roboto", var(--sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+.project ul { padding-left: 1.3em; }
+.project .links a, .project td strong, .project pre .hl { color: var(--ink); }
+.project table { overflow-wrap: normal; }
+.project .bigstats {
+  padding: 16px 0 19px;
+  border-block: 1px solid color-mix(in srgb, var(--pc) 34%, transparent);
+}
+.project .bigstat .num { color: var(--ink); line-height: 1.25; }
+.project .bigstat .lbl { display: block; margin-top: 6px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .project-sheet { width: 90vw; height: 86dvh; }
+  .paper-bar { padding: 10px 12px; gap: 9px; }
+  .paper-bar .plate-art { width: 32px; }
+  .paper-bar span { display: none; }
+  .project .bigstat { display: flex; align-items: center; gap: 14px; }
+  .project .bigstat .num { min-width: 3.6em; font-size: 21px; }
+  .project .links a, .project .links .nolink { font-size: 12px; border-radius: 12px; }
+}

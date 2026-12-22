@@ -2,6 +2,24 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v56 (Well scroll hint)
+
+- Replaced the down arrow with a static “(scroll)” hint matching “(click)”.
+  Removed the Escape shortcut so visitors scroll through the well to enter Home.
+  Reduced motion and renderer fallbacks still go straight to Home.
+
+---
+
+# Portfolio handoff notes — v55 (Projects glass deck)
+
+- Five labelled glass plates replace the pinned project chapters and progress rail.
+  Each has its own candle colour and illustration. Phones use a vertical stack.
+- The selected plate opens as a solid card with the existing write-up and results.
+  Clicking outside, pressing Escape or using the close button returns the plate.
+  Reduced motion skips the movement.
+
+---
+
 # Portfolio handoff notes — v54 (Page transition timing)
 
 - The candles and page name now stay centred for at least 0.4 seconds between

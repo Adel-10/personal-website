@@ -252,12 +252,6 @@ h2 {
   color: var(--accent); margin-bottom: 10px;
 }
 
-/* ===== project sections with animated React Bits backgrounds ===== */
-.project-section {
-  padding: 90px 0;
-  position: relative;
-  overflow: hidden;
-}
 .bg-layer {
   position: absolute; inset: 0; z-index: 0;
 }
@@ -268,37 +262,8 @@ h2 {
     var(--bg) 0%, transparent 14%,
     transparent 86%, var(--bg) 100%);
 }
-.project-section .wrap { position: relative; z-index: 2; }
 
-/* ===== project cards — glass (stronger, they sit on animated backgrounds) ===== */
-.project {
-  position: relative;
-  background: var(--card-glass);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: 34px 36px;
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow);
-  transition: transform .3s ease, border-color .3s ease;
-}
-/* each project section wears one candle (--pc), matching its chapter */
-.project-section { --pc: var(--c-red); }
-#project-finetune { --pc: var(--c-orange); }
-#project-gpt { --pc: var(--c-blue); }
-#project-agent { --pc: var(--c-green); }
-#project-cik8s { --pc: var(--c-purple); }
-
-.project:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--pc, var(--accent)) 45%, transparent); }
-.project::before {
-  content: ""; position: absolute; inset: -1px; border-radius: 20px; padding: 1px;
-  background: color-mix(in srgb, var(--pc, var(--accent)) 35%, transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  pointer-events: none; opacity: 0; transition: opacity .3s;
-}
-.project:hover::before { opacity: 1; }
-.project h3 { font-size: 23px; letter-spacing: -0.015em; margin-bottom: 4px; }
+/* Project details */
 .project .tagline { color: var(--text-dim); font-size: 15px; margin-bottom: 16px; }
 .project .links { margin-bottom: 18px; }
 .project .links a {
@@ -318,7 +283,7 @@ h2 {
 }
 .project p { margin-bottom: 14px; }
 .project p:last-child { margin-bottom: 0; }
-.project h4 {
+.project h3 {
   font-size: 12.5px; font-family: var(--mono); color: var(--text-dim);
   text-transform: uppercase; letter-spacing: .12em; margin: 26px 0 10px;
 }
@@ -357,7 +322,7 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Decrypted Text (projects title) */
+/* Decrypted Text */
 .decrypted-text { font-family: var(--mono); letter-spacing: -0.01em; }
 
 /* Curved Loop (experience title) */
@@ -394,46 +359,7 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
 .ft-restart:disabled { visibility: hidden; }
 .ft-restart:hover { color: var(--c-orange); border-color: var(--c-orange); }
 
-/* ===== scrollytelling (Projects page) ===== */
-
-/* chapter scenes — full-viewport pinned intros with giant type */
-.chapter {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.ch-num {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: clamp(96px, 19vw, 230px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--ch, var(--accent)) 60%, transparent);
-  user-select: none;
-}
-.ch-title {
-  font-size: clamp(44px, 8vw, 96px);
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-  margin: 12px 0 20px;
-  overflow: hidden; /* masks the character rise */
-  color: var(--ch, var(--accent));
-}
-.ch-word { display: inline-block; white-space: nowrap; }
-.ch-kicker {
-  font-size: clamp(17px, 2.2vw, 22px);
-  color: var(--text-dim);
-  max-width: 580px;
-}
-@media (max-width: 640px) {
-  .chapter { min-height: 88vh; }
-}
-
-/* big stat strip — Apple-style scrubbed counters */
+/* Project metrics */
 .bigstats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -446,60 +372,11 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   font-size: clamp(26px, 3.4vw, 40px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--c-red);
 }
-/* each stat in the strip gets its own candle */
-.bigstat:nth-child(2) .num { color: var(--c-blue); }
-.bigstat:nth-child(3) .num { color: var(--c-green); }
 .bigstat .lbl { font-size: 12.5px; color: var(--text-dim); }
 @media (max-width: 640px) {
   .bigstats { grid-template-columns: 1fr; gap: 12px; }
 }
-
-/* fixed progress rail */
-.rail {
-  position: fixed; right: 26px; top: 50%;
-  transform: translateY(-50%);
-  z-index: 40;
-  display: flex; flex-direction: column; gap: 14px;
-  padding-left: 16px;
-}
-.rail-line {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-  background: var(--glass-border); border-radius: 2px;
-}
-.rail-bar {
-  position: absolute; inset: 0;
-  background: var(--c-orange);
-  transform: scaleY(0); transform-origin: top;
-  border-radius: 2px;
-}
-.rail button {
-  display: flex; align-items: center; gap: 9px;
-  background: none; border: none; cursor: pointer;
-  font-family: var(--mono); font-size: 12px; color: var(--text-dim);
-  padding: 2px 0; text-align: left;
-  transition: color .2s;
-}
-.rail button .dot {
-  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
-  background: var(--glass-border);
-  transition: background .2s, transform .2s, box-shadow .2s;
-}
-.rail button:hover { color: var(--text); }
-/* rail entries wear their project's candle */
-.rail button:nth-of-type(1) { --rc: var(--c-red); }
-.rail button:nth-of-type(2) { --rc: var(--c-orange); }
-.rail button:nth-of-type(3) { --rc: var(--c-blue); }
-.rail button:nth-of-type(4) { --rc: var(--c-green); }
-.rail button:nth-of-type(5) { --rc: var(--c-purple); }
-.rail button.active { color: var(--rc, var(--accent)); }
-.rail button.active .dot {
-  background: var(--rc, var(--accent));
-  transform: scale(1.4);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--rc, var(--accent)) 40%, transparent);
-}
-@media (max-width: 1180px) { .rail { display: none; } }
 
 /* Interactive KCL card */
 .lanyard-canvas, .lanyard-canvas canvas { width: 100%; height: 100%; display: block; }
@@ -523,7 +400,6 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .project { transition: none; }
 }
 
 @media (max-width: 720px) {
@@ -531,9 +407,7 @@ figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 9px; }
   nav ul a { font-size: 13px; }
 }
 @media (max-width: 640px) {
-  .project { padding: 24px 20px; }
   header { min-height: 78vh; }
-  .project-section { padding: 64px 0; }
 }
 @media (max-width: 560px) {
   nav { padding-inline: 6px; }

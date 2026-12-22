@@ -3,29 +3,29 @@ import ProjectSection from '../../components/ProjectSection.jsx';
 export default function FinetuneProject() {
   return (
     <ProjectSection id="project-finetune">
-      <h3>Dialect fine-tune — teaching an embedder Gulf Arabic</h3>
-      <div className="tagline">Two-phase contrastive fine-tuning to close the dialect→MSA retrieval gap of the RAG system above</div>
+      <h2 id="project-title">Dialect fine-tune — teaching an embedder Gulf Arabic</h2>
+      <div className="tagline">Two-phase contrastive fine-tuning to close the dialect→MSA retrieval gap in the bilingual RAG system</div>
       <div className="links">
         <span className="nolink">write-up available on request — repo not yet published</span>
       </div>
 
       <div className="bigstats">
         <div className="bigstat">
-          <span className="num" data-count="63" data-suffix="/68">63/68</span>
+          <span className="num">63/68</span>
           <span className="lbl">dialect hit@6 — up from 57</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="0.766" data-decimals="3">0.766</span>
+          <span className="num">0.766</span>
           <span className="lbl">dialect MRR — from 0.687</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="0.62" data-decimals="2">0.62</span>
+          <span className="num">0.62</span>
           <span className="lbl">texting-register MRR — from 0.33</span>
         </div>
       </div>
 
       <p>
-        The RAG system above handles English and formal Arabic well, but people in Bahrain often type the
+        My bilingual RAG system handles English and formal Arabic well, but people in Bahrain often type the
         way they speak: casual, abbreviated, and in Bahraini dialect. The system deals with this by sending
         every question to a language model for translation first. This project investigates whether
         fine-tuning the embedding model itself can close the gap between dialect questions and formal-Arabic
@@ -45,7 +45,7 @@ export default function FinetuneProject() {
         untuned version.
       </p>
 
-      <h4>Results — dialect retrieval, 68 queries (same-model comparison)</h4>
+      <h3>Results — dialect retrieval, 68 queries (same-model comparison)</h3>
       <div className="tablewrap">
         <table>
           <tbody>
@@ -76,10 +76,10 @@ export default function FinetuneProject() {
         itself on a bigger GPU.
       </p>
 
-      <h4>Stack</h4>
+      <h3>Stack</h3>
       <p>
         PyTorch and sentence-transformers (CachedMultipleNegativesRankingLoss). The data came from three
-        places: the MADAR corpus for the Doha warm-up, the LMRA corpus from the project above for the civic
+        places: the MADAR corpus for the Doha warm-up, the LMRA corpus from the bilingual RAG project for the civic
         pairs, and the Bahrain Corpus to check that the generated questions read like real Bahraini Arabic.
         Some memory engineering was required due to constrained hardware:
       </p>

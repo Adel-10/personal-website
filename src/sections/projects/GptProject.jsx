@@ -3,7 +3,7 @@ import ProjectSection from '../../components/ProjectSection.jsx';
 export default function GptProject() {
   return (
     <ProjectSection id="project-gpt">
-      <h3>shakespeare-gpt — a GPT from scratch in raw PyTorch</h3>
+      <h2 id="project-title">shakespeare-gpt — a GPT from scratch in raw PyTorch</h2>
       <div className="tagline">No HuggingFace or transformer libraries, every component was implemented from scratch</div>
       <div className="links">
         <a href="https://github.com/Adel-10/shakespeare-gpt" target="_blank" rel="noopener noreferrer">github.com/Adel-10/shakespeare-gpt →</a>
@@ -11,15 +11,15 @@ export default function GptProject() {
 
       <div className="bigstats">
         <div className="bigstat">
-          <span className="num" data-count="11" data-suffix="M">11M</span>
+          <span className="num">11M</span>
           <span className="lbl">parameters, scaled model</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="4.4" data-decimals="1">4.4</span>
+          <span className="num">4.4</span>
           <span className="lbl">validation perplexity</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="65" data-prefix="−" data-suffix="%">−65%</span>
+          <span className="num">−65%</span>
           <span className="lbl">cross-entropy vs. uniform random</span>
         </div>
       </div>
@@ -32,7 +32,7 @@ export default function GptProject() {
         temperature, top-k, top-p and greedy decoding.
       </p>
 
-      <h4>Results</h4>
+      <h3>Results</h3>
       <div className="tablewrap">
         <table>
           <tbody>
@@ -61,7 +61,7 @@ export default function GptProject() {
         </figure>
       </div>
 
-      <h4>Stack</h4>
+      <h3>Stack</h3>
       <p>
         Python, PyTorch (only), matplotlib for diagnostics. Auto-selects CUDA / Apple-Silicon MPS / CPU.
         Inspired by Karpathy's nanoGPT, reimplemented from scratch as a learning exercise.

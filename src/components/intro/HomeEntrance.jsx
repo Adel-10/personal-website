@@ -34,25 +34,15 @@ function Entrance({ finish, skip }) {
     return () => motion.removeEventListener('change', preference);
   }, [skip]);
 
-  function enter() {
-    const page = scroll.current;
-    if (!page.querySelector('canvas')) return skip();
-    page.scrollTo({ top: page.scrollHeight, behavior: 'smooth' });
-  }
-
   return (
-    <main ref={scroll} className="well" tabIndex="-1" aria-label="Interactive introduction"
-      onKeyDown={event => { if (event.key === 'Escape') skip(); }}>
+    <main ref={scroll} className="well" tabIndex="-1"
+      aria-label="Interactive introduction. Scroll down to enter the portfolio.">
       <div className="well-stage">
         <RendererBoundary fallback={<SkipEntrance skip={skip} />}>
           <Well scroll={scroll} finish={finish} />
         </RendererBoundary>
         <div aria-hidden="true" className="well-click">(click)</div>
-        <button type="button" className="well-enter" aria-label="Scroll down to enter the portfolio" onClick={enter}>
-          <svg width="22" height="34" viewBox="0 0 22 34" fill="none" aria-hidden="true">
-            <path d="M11 2v27m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
+        <div aria-hidden="true" className="well-scroll">(scroll)</div>
       </div>
       <div className="well-travel" aria-hidden="true" />
     </main>

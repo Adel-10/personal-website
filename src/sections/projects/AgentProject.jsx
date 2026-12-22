@@ -3,7 +3,7 @@ import ProjectSection from '../../components/ProjectSection.jsx';
 export default function AgentProject() {
   return (
     <ProjectSection id="project-agent">
-      <h3>minimal-agent — an LLM agent loop with no framework</h3>
+      <h2 id="project-title">minimal-agent — an LLM agent loop with no framework</h2>
       <div className="tagline">Plan → execute (with tools) → reflect</div>
       <div className="links">
         <a href="https://github.com/Adel-10/minimal-agent" target="_blank" rel="noopener noreferrer">github.com/Adel-10/minimal-agent →</a>
@@ -11,15 +11,15 @@ export default function AgentProject() {
 
       <div className="bigstats">
         <div className="bigstat">
-          <span className="num" data-count="230" data-prefix="~">~230</span>
+          <span className="num">~230</span>
           <span className="lbl">lines of pure Python</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="3">3</span>
+          <span className="num">3</span>
           <span className="lbl">runnable stages — diff them</span>
         </div>
         <div className="bigstat">
-          <span className="num" data-count="0">0</span>
+          <span className="num">0</span>
           <span className="lbl">frameworks — just the SDK</span>
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function AgentProject() {
         than calling <code>eval()</code> on model output.
       </p>
 
-      <h4>Stack</h4>
+      <h3>Stack</h3>
       <p>Python, Anthropic SDK. Hard caps on turns and reflection rounds keep the loop bounded.</p>
     </ProjectSection>
   );

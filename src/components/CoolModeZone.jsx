@@ -8,7 +8,7 @@ import { CANDLES } from '../data/tools.js';
 const SELECTORS = [
   '.quick-links a',
   '.project .links a',
-  '.rail button',
+  '.project-plate', // LOCAL PATCH: project selection now uses the glass deck.
   '.edu-controls button', // LOCAL PATCH: include the Education chapter controls.
   '.xp-top', // LOCAL PATCH: include only the Experience body button.
   '.contact-links a',
@@ -96,6 +96,14 @@ export default function CoolModeZone() {
 
     const down = e => {
       if (!e.target.closest || !e.target.closest(SELECTORS)) return;
+      // LOCAL PATCH: project links inside a native modal paint above body overlays.
+      const dialog = e.target.closest('dialog');
+      if (dialog && container.parentNode !== dialog) {
+        dialog.appendChild(container);
+        dialog.addEventListener('close', () => {
+          if (container.parentNode === dialog) document.body.appendChild(container);
+        }, { once: true });
+      }
       mouseX = e.clientX; mouseY = e.clientY;
       auto = true;
     };

@@ -1,7 +1,7 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v54). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v56). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
@@ -74,8 +74,8 @@ These are explicit decisions Adel made during development.
 6. Banner backgrounds per page (§6) are Adel's choices. Specifics: **Grid Scan** is "graph
    paper" (cream band, tan lines, **light-blue `#7cc4ff` scan**, no wobble or blur).
    The Skills **Dither Explosion** uses red, orange and yellow dots. **Dot Grid** is **green**.
-7. Projects has a tall title block (`min(72vh,720px)` on desktop) that pins and
-   shrinks on scroll. Experience opens with floating spheres and separate Professional
+7. Projects opens on a clickable glass deck with all titles exposed. Each plate
+   expands into a solid reading card. Experience opens with floating spheres and separate Professional
    and Leadership paths. Skills opens on the sphere and leads
    into the cylinder. Education opens directly on high school alongside three
    textbooks and a graduation cap. Home and Contact keep their own layouts.
@@ -108,12 +108,12 @@ These are explicit decisions Adel made during development.
 |---|---|
 | react 19, react-dom, react-router-dom 7 | App, `HashRouter` routing |
 | vite 8, @vitejs/plugin-react 6 | Dev and build |
-| gsap 3.15 (incl. ScrollTrigger, SplitText, free since 3.13) | Projects scroll effects |
+| gsap 3.15 | Retained PageHeader and DotGrid components |
 | three 0.180 | Home gravity well, Experience spheres, Education books, graduation cap and lanyard, Grid Scan, offline Contact video export |
 | postprocessing | Retained Hyperspeed component, unused on current routes |
 | matter-js | Retained FallingText component, unused on current routes |
 | @splinetool/react-spline + runtime | 3D robot on Home |
-| lucide-react | Experience, Education and Skills navigation, Skills evidence links, Contact links and playback control |
+| lucide-react | Projects deck and card controls, Experience, Education and Skills navigation, Skills evidence links, Contact links and playback control |
 
 `face-api.js` was **removed** in the security audit. The GridScan webcam feature it powered
 is gone.
@@ -141,8 +141,8 @@ src/
     education/             Three.js book stack, cap, camera poses and Education CSS
     experience/            Three.js sphere rendering, physics, interaction and Experience CSS
     lanyard/               Custom Three.js lanyard (Lanyard.jsx, bounds.js, kclTextures.js)
-    ChapterIntro.jsx       Projects-page pinned chapter scenes
-    ProjectSection.jsx     Project card wrapper (--pc candle per project)
+    projects/              PlateArt SVGs, ProjectDialog animation and Projects CSS
+    ProjectSection.jsx     Article wrapper for the selected project
     skills/                dither.js, useSkillScroll.js and skills.css for the Skills route
     SplineScene.jsx        21st.dev port + error boundary + Home load handoff
     contact/               Colonnade video playback and Contact CSS
@@ -152,7 +152,6 @@ src/
   data/tools.js            CANDLES array for Cool Mode
   confetti.js              Dependency-free candle-colored confetti burst
   useReveal.js             IntersectionObserver .reveal → .in fade-up (per page)
-  useProjectsScrolly.js    Projects scrollytelling
   useEducationScrolly.js   Education camera orbit, chapter transitions and lanyard entrance
   useExperienceScrolly.js  Experience hero and role measurements, scroll progress and navigation
 public/
@@ -182,9 +181,8 @@ legacy/                    Old single-file v2 site, kept for reference
   before their lazy imports run. Each renderer handles React errors and canvas context
   loss locally. Banners fall back to page color, Home and Experience to posters, and Education to
   a book poster and static card. DotGrid has the same error isolation and skips the WebGL check.
-- **Grid Scan:** Projects uses the direct Three.js shader renderer only. Its unused
-  post-processing path was removed locally. Hyperspeed and CurvedLoop are retained
-  in the source but no longer appear on Experience.
+- **Retained components.** Grid Scan, Hyperspeed and CurvedLoop remain available
+  in the source. The Projects deck uses CSS transforms and SVG artwork.
 - **Spline cold-load poster:** Only Home requests the high-priority 41 kB transparent
   poster. Spline mounts once the robot box is within 64px of the viewport and stays mounted
   while scrolling. Enabling reduced motion switches back to the poster immediately.
@@ -197,10 +195,9 @@ legacy/                    Old single-file v2 site, kept for reference
     for legibility.
   - `.page-header.has-bg .wrap { width:100% }` is **required**. Without it the flex item
     shrinks to its content and titles jump left (this was the FallingText "shift" bug).
-- **gsap hygiene:** each GSAP hook uses `gsap.matchMedia()` and `mm.revert()` on unmount, so
-  triggers die on route change. Lazy images call `ScrollTrigger.refresh()` on load.
+- **GSAP cleanup.** PageHeader uses `gsap.matchMedia()` and `mm.revert()` on unmount.
 - **CoolModeZone:** a single document-level pointer listener. Coverage is the `SELECTORS`
-  list at the top of the file (hero quick-links, project link pills, rail buttons, contact
+  list at the top of the file (hero quick-links, project link pills, glass plates, contact
   links, Education chapter controls, the Experience Back to top button, Skills evidence
   links and carousel buttons). Particles are SVG circles in candle colors, built
   with `createElementNS` rather than innerHTML.
@@ -219,9 +216,9 @@ legacy/                    Old single-file v2 site, kept for reference
   Pointer movement orbits the view. Each click or tap sends the next palette
   outward from the point of contact. Each ripple lasts 1.9 seconds.
   Overlapping waves apply in click order.
-  Only “(click)” and a down arrow appear over the scene.
+  The “(click)” and “(scroll)” hints fade together as the dive begins.
   A separate scroll area drives a reversible quadratic camera path. The last 8% of
-  travel completes automatically. The arrow starts the dive and Escape skips it.
+  travel completes automatically. Wheel, touch and keyboard scrolling all drive the dive.
 - **Handoff.** Once the well renders, `preloadRobot` starts the Spline runtime and
   scene downloads unless Save-Data is enabled. The well releases its renderer and
   WebGL context before the robot starts. Later Home visits use the same visibility
@@ -239,14 +236,13 @@ legacy/                    Old single-file v2 site, kept for reference
   fades into the live canvas before the zoom-out continues. Under reduced motion or if Spline
   fails to load, the poster remains as the static fallback.
 
-### Projects (`pages/Projects.jsx`, `useProjectsScrolly.js`)
+### Projects (`pages/Projects.jsx`, `components/projects/`, `sections/projects/`)
 
-- **Header:** Grid Scan "graph paper" with the title as **DecryptedText**.
-- **Five chapters.** Each has a full-viewport `ChapterIntro`: a giant outlined number, a title
-  assembled by SplitText characters inside whole-word wrappers, and a kicker. It pins, then
-  shrinks away into its card. Whole words never break across lines.
+- **Five glass plates.** Each button shows a title, an index and a custom SVG.
+  The desktop deck exposes the right side of each plate. Narrow and short screens
+  use a vertical stack with visible title bands. Hover or keyboard focus lifts a plate.
 
-  | # | Chapter | Candle |
+  | # | Project | Candle |
   |---|---|---|
   | 01 | Bilingual RAG (LMRA) | red |
   | 02 | Dialect fine-tune | orange |
@@ -254,12 +250,10 @@ legacy/                    Old single-file v2 site, kept for reference
   | 04 | minimal-agent | green |
   | 05 | CI/CD pipeline to Kubernetes | purple |
 
-- **Cards:** scrubbed rise-in, parallax on figures, tables and code, plus a
-  **3-up bigstats strip** whose counters count up from 0 (values are in `data-count`).
-  Enabling reduced motion immediately restores every counter's published text.
-- **Rail:** a fixed progress rail on the right (hidden under 1180px). It has an orange fill
-  bar, per-project dots in each chapter's candle, and click-to-jump. It targets each pinned
-  chapter's measured ScrollTrigger start, so distant chapters land in one click.
+- **Reading a project.** Click, tap or activate a plate by keyboard to open a native
+  modal dialog. The Web Animations API moves the glass from its measured pose to a
+  solid, matching card. Only the write-up scrolls. The close button, Escape and a
+  click outside return it to its slot. Reduced motion skips the lift and travel.
 - **Key facts (do not alter without a source):**
   - **RAG:** hit@6 33/33, faithfulness 32/33, abstention 6/6, 0 false abstentions, EN↔AR
     cosine 0.781 vs 0.548, 1,133 chunks.
@@ -364,6 +358,7 @@ legacy/                    Old single-file v2 site, kept for reference
 | DecryptedText, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
 | SplineScene | 21st.dev (serafim/splite) | Plain CSS, error boundary, initial runtime and scene preload, Home poster handoff |
 | Cool Mode | Magic UI MCP | Single delegated listener |
+| Projects glass deck | [Plate Dive](https://www.getlayers.ai/sections?layer=plate-dive) visual reference | Original CSS glass, SVG artwork and reversible card animation |
 | Home entrance | [Upwell · Gravity Well by Unicorn Studio](https://www.unicorn.studio/remix/UJ9q7YTp9uPctnqRtQIv) visual reference | Original Three.js geometry, currents, surface ripples and scroll-controlled dive |
 | Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |
 | Skills sphere and cylinder | Original | Canvas 2D, CSS 3D and native scrolling |
