@@ -2,6 +2,23 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v54 (Page transition timing)
+
+- The candles and page name now stay centred for at least 0.4 seconds between
+  two 0.35-second sweeps. The well landing and reduced motion are unchanged.
+
+---
+
+# Portfolio handoff notes — v53 (Robot preload and page transitions)
+
+- The well starts downloading the Spline runtime and robot scene. Home still
+  controls when the robot renders and plays its opening animation.
+- A cream sheet with six bouncing candles and the destination name covers
+  route changes while the next page loads. Reduced motion uses a static status.
+  The first well-to-Home landing keeps its own transition.
+
+---
+
 # Portfolio handoff notes — v52 (Home well accents)
 
 - Lagoon now shares Upwell’s lavender ribbon and uses pink `#F073B9` at the

@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { MathUtils, Vector2 } from 'three';
+import { preloadRobot } from '../SplineScene.jsx';
 import { createWell } from './well.js';
 
 export default function Well({ scroll, finish }) {
@@ -81,6 +82,8 @@ export default function Well({ scroll, finish }) {
       scene.dispose();
     };
   }, [scroll, finish]);
+
+  useEffect(preloadRobot, []);
 
   return <canvas ref={canvas} aria-hidden="true" />;
 }

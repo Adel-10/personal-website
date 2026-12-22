@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v52). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v54). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-21**.
+Last updated on **2026-12-22**.
 
 ---
 
@@ -126,7 +126,7 @@ is gone.
 vercel.json                Production security headers, including CSP
 scripts/contact/           Offline Three.js scene and MP4/WebP export script
 src/
-  main.jsx, App.jsx        HashRouter shell: ScrollToTop, ambient, Nav, eager Home + lazy routes
+  main.jsx, App.jsx        HashRouter shell, page names and imports, ambient, Nav, eager Home
   index.css                Palette variables, shared layouts and component styles
   pages/                   Home, Projects, Skills, Education, Experience, Contact
   sections/                Hero, Nav, Contact (glass card and links), projects/*Project.jsx (5 cards)
@@ -134,6 +134,7 @@ src/
     PageHeader.jsx         Shared title block: optional animated bg, gsap pin + shrink/fade on scroll
     SectionBackground.jsx  Lazy, visibility-gated React Bits backgrounds + Hyperspeed palette table
     RouteMetadata.jsx      Per-route title, description, canonical and social metadata
+    PageTransition.jsx     Route loading, scroll reset and full-screen candle transition
     backgrounds/           Vendored React Bits: GridScan, DotGrid, Hyperspeed
     text/                  React Bits text effect ports: DecryptedText, FallingText, CurvedLoop
     intro/                 Home session check, scroll-driven Three.js gravity well and shaders
@@ -167,11 +168,13 @@ legacy/                    Old single-file v2 site, kept for reference
 
 - **Navigation:** on screens up to 560px wide the brand link reads “Home”.
   The same six destinations are available at every width.
-- **Route splitting:** Home stays in the initial bundle. Projects, Skills, Education,
-  Experience, and Contact are `React.lazy()` imports behind one accessible `Suspense`
-  fallback, so their page code and page-only dependencies load on navigation.
-  A route error boundary keyed by pathname keeps navigation usable on failure.
-  The “Reload page” button retries the current hash route with a fresh document.
+- **Route transitions:** Home stays in the initial bundle. `PageTransition` starts the
+  destination's dynamic import as a cream sheet with six candles and the page name
+  rises. Two 350 ms sweeps frame a pause of at least 400 ms at the centre.
+  The page swaps at the top of its scroll range once covered and loaded.
+  A direct non-Home visit starts covered. Reduced
+  motion uses a static loading status. The initial well handoff skips the sheet.
+  Failed downloads and render errors leave navigation and “Reload page” available.
 - **SectionBackground:** each background is its own lazy chunk. It mounts only while within
   ±25% of the viewport, so at most about two WebGL contexts are alive at once. It skips
   animation under reduced motion. DotGrid uses a 2D canvas.
@@ -219,7 +222,10 @@ legacy/                    Old single-file v2 site, kept for reference
   Only “(click)” and a down arrow appear over the scene.
   A separate scroll area drives a reversible quadratic camera path. The last 8% of
   travel completes automatically. The arrow starts the dive and Escape skips it.
-- **Handoff.** The well releases its renderer and WebGL context before the robot starts.
+- **Handoff.** Once the well renders, `preloadRobot` starts the Spline runtime and
+  scene downloads unless Save-Data is enabled. The well releases its renderer and
+  WebGL context before the robot starts. Later Home visits use the same visibility
+  check as before.
   Reduced motion, blocked session storage, WebGL failure and context loss go directly
   to Home. `well.webp` and `well-portrait.webp` cover the initial scene load.
 
@@ -356,7 +362,7 @@ legacy/                    Old single-file v2 site, kept for reference
 | Hyperspeed | React Bits registry | Themed via SectionBackground; compares logical canvas dimensions to avoid redundant resize work on high-density screens |
 | GridScan | React Bits | **LOCAL PATCHES:** alpha fades with distance (upstream painted lines black on light backgrounds); webcam/face-api code removed entirely |
 | DecryptedText, FallingText, CurvedLoop | React Bits | Hand-ported; FallingText uses matter-js, builds DOM nodes, and requires pointer movement before starting |
-| SplineScene | 21st.dev (serafim/splite) | Tailwind → CSS; error boundary; `onLoad` forwarded for the Home poster handoff |
+| SplineScene | 21st.dev (serafim/splite) | Plain CSS, error boundary, initial runtime and scene preload, Home poster handoff |
 | Cool Mode | Magic UI MCP | Single delegated listener |
 | Home entrance | [Upwell · Gravity Well by Unicorn Studio](https://www.unicorn.studio/remix/UJ9q7YTp9uPctnqRtQIv) visual reference | Original Three.js geometry, currents, surface ripples and scroll-controlled dive |
 | Contact colonnade | [Logo Columns by Unicorn Studio](https://www.unicorn.studio/remix/e1gnSrBp5Ww25nR7yFtF) visual reference | Original Three.js scene rendered offline as a one-time entrance and an endless aisle behind the glass card |

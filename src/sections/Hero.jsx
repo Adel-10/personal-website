@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import SplineScene from '../components/SplineScene.jsx';
+import SplineScene, { robotScene } from '../components/SplineScene.jsx';
 
 // Home hero — text left, interactive 3D robot (Spline, via 21st.dev SplineScene) right.
 // A soft light follows the cursor inside the robot's area only (the robot tracks the
@@ -95,7 +95,7 @@ export default function Hero() {
         >
           {loadScene && (
             <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+              scene={robotScene}
               className="spline-canvas"
               onLoad={onSplineLoad}
             />
