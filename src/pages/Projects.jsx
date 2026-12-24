@@ -4,7 +4,10 @@ import PlateArt from '../components/projects/PlateArt.jsx';
 import ProjectDialog from '../components/projects/ProjectDialog.jsx';
 import RagProject from '../sections/projects/RagProject.jsx';
 import FinetuneProject from '../sections/projects/FinetuneProject.jsx';
+import ImportsProject from '../sections/projects/ImportsProject.jsx';
+import BrieflyProject from '../sections/projects/BrieflyProject.jsx';
 import GptProject from '../sections/projects/GptProject.jsx';
+import RotaProject from '../sections/projects/RotaProject.jsx';
 import AgentProject from '../sections/projects/AgentProject.jsx';
 import CiK8sProject from '../sections/projects/CiK8sProject.jsx';
 import '../components/projects/projects.css';
@@ -12,7 +15,10 @@ import '../components/projects/projects.css';
 const projects = [
   { title: 'Bilingual RAG', color: 'red', art: 'retrieval', Details: RagProject },
   { title: 'Dialect fine-tune', color: 'orange', art: 'dialect', Details: FinetuneProject },
+  { title: 'Bahrain imports', color: 'blue', art: 'trade', Details: ImportsProject },
+  { title: 'Briefly news app', color: 'yellow', art: 'pages', Details: BrieflyProject },
   { title: 'shakespeare-gpt', color: 'blue', art: 'attention', Details: GptProject },
+  { title: 'Hospital rota', color: 'red', art: 'rota', Details: RotaProject },
   { title: 'minimal-agent', color: 'green', art: 'loop', Details: AgentProject },
   { title: 'CI/CD pipeline to Kubernetes', color: 'purple', art: 'pipeline', Details: CiK8sProject }
 ].map((project, i) => ({ ...project, number: String(i + 1).padStart(2, '0') }));

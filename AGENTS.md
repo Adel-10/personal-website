@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v56). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v58). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-22**.
+Last updated on **2026-12-23**.
 
 ---
 
@@ -129,7 +129,7 @@ src/
   main.jsx, App.jsx        HashRouter shell, page names and imports, ambient, Nav, eager Home
   index.css                Palette variables, shared layouts and component styles
   pages/                   Home, Projects, Skills, Education, Experience, Contact
-  sections/                Hero, Nav, Contact (glass card and links), projects/*Project.jsx (5 cards)
+  sections/                Hero, Nav, Contact (glass card and links), projects/*Project.jsx (8 cards)
   components/
     PageHeader.jsx         Shared title block: optional animated bg, gsap pin + shrink/fade on scroll
     SectionBackground.jsx  Lazy, visibility-gated React Bits backgrounds + Hyperspeed palette table
@@ -238,17 +238,23 @@ legacy/                    Old single-file v2 site, kept for reference
 
 ### Projects (`pages/Projects.jsx`, `components/projects/`, `sections/projects/`)
 
-- **Five glass plates.** Each button shows a title, an index and a custom SVG.
+- **Eight glass plates.** Each button shows a title, an index and a custom SVG.
   The desktop deck exposes the right side of each plate. Narrow and short screens
-  use a vertical stack with visible title bands. Hover or keyboard focus lifts a plate.
+  share the space beneath the heading between stacked plates, allowing natural
+  scrolling when the title bands reach 48px. Hover or keyboard focus lifts a plate.
+  The order in `pages/Projects.jsx` prioritises AI/ML research and engineering
+  for both master's admissions and employers.
 
   | # | Project | Candle |
   |---|---|---|
   | 01 | Bilingual RAG (LMRA) | red |
   | 02 | Dialect fine-tune | orange |
-  | 03 | shakespeare-gpt | blue |
-  | 04 | minimal-agent | green |
-  | 05 | CI/CD pipeline to Kubernetes | purple |
+  | 03 | Bahrain imports | blue |
+  | 04 | Briefly news app | yellow |
+  | 05 | shakespeare-gpt | blue |
+  | 06 | Hospital rota | red |
+  | 07 | minimal-agent | green |
+  | 08 | CI/CD pipeline to Kubernetes | purple |
 
 - **Reading a project.** Click, tap or activate a plate by keyboard to open a native
   modal dialog. The Web Animations API moves the glass from its measured pose to a
@@ -261,6 +267,14 @@ legacy/                    Old single-file v2 site, kept for reference
   - **GPT:** 11M params, val perplexity 4.4 (loss 1.47), −65% vs uniform.
   - **Agent:** about 230 lines, 3 stages.
   - **ci-k8s:** Jenkins → Docker → K8s, 2 replicas, readiness and liveness probes.
+  - **Briefly:** Adel’s dissertation diagrams show remote news retrieval and on-device
+    extractive summarisation with MiniLM, ONNX Runtime and MMR in React Native.
+  - **Bahrain imports:** [Project README](https://github.com/Adel-10/bahrain-imports-2026)
+    reports 1.76M records. The estimated March–July 2026 shortfall for everyday goods
+    is BD 624m (32%). The chart shows gaps of 54%, 36% and 18% against the forecast.
+  - **Hospital rota:** undergraduate team project requested by St. Bartholomew’s Hospital.
+    Use the Django rota manager as the source for scheduling and leave features.
+    Keep team members anonymous and avoid claims about deployment or adoption.
 
 ### Skills (`pages/Skills.jsx`, `components/skills/`, `data/skills.js`)
 

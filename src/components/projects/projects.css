@@ -7,7 +7,7 @@
 }
 .projects-stage {
   position: relative;
-  width: min(90vw, 159svh, 1540px);
+  width: min(94vw, 166svh, 1660px);
   container-type: inline-size;
   isolation: isolate;
 }
@@ -34,14 +34,14 @@
 .deck-hint svg { width: 1.5em; height: 1.5em; stroke-width: 1.6; color: var(--text); }
 .project-deck {
   position: relative;
-  height: clamp(44cqw, 100svh - 134px, 52cqw);
+  height: clamp(44cqw, 100svh - 134px, 50cqw);
   isolation: isolate;
 }
 .plate-slot {
   --step: calc(var(--i) / var(--steps));
   position: absolute;
-  width: 34%;
-  left: calc(var(--step) * 66%);
+  width: 24%;
+  left: calc(var(--step) * 76%);
   top: calc(6cqw + (1 - var(--step)) * 16cqw);
   height: calc(100% - 28cqw);
   z-index: calc(var(--steps) - var(--i));
@@ -49,6 +49,7 @@
 }
 .project-plate {
   --lift: 0px;
+  --raise: clamp(-30px, -1.65vw, -14px);
   display: block;
   position: relative;
   width: 100%;
@@ -103,22 +104,23 @@
   background: rgb(255 255 255 / .22);
   clip-path: polygon(79% 0, 82% 0, 41% 100%, 38% 100%);
 }
+/* Each of the seven gaps exposes just over 45% of the plate behind it. */
 .plate-index, .plate-title, .plate-face .plate-art {
   position: absolute;
-  right: 5.6cqw;
-  width: 42cqw;
+  right: 5cqw;
+  width: 39cqw;
 }
 .plate-index {
   top: 6cqh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 500 clamp(13px, 3.8cqw, 20px)/1 var(--mono);
+  font: 500 clamp(13px, 4.6cqw, 19px)/1 var(--mono);
 }
 .plate-index svg { width: 1.32em; height: 1.32em; stroke-width: 1.7; }
 .plate-face .plate-art {
-  width: min(55cqw, 54cqh);
-  top: 44%;
+  width: min(40cqw, 47cqh);
+  top: 41%;
   right: 3cqw;
   transform: translateY(-50%);
   color: white;
@@ -126,7 +128,7 @@
 }
 .plate-title {
   bottom: 7cqh;
-  font: 600 clamp(16px, 5.6cqw, 30px)/1.09 var(--sans);
+  font: 600 clamp(14px, 6cqw, 24px)/1.09 var(--sans);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -141,10 +143,10 @@
   .plate-face { transition: background-color .25s; }
   .plate-face::after { transition: transform .45s; }
   .plate-index svg { transition: transform .3s; }
-  .project-plate:focus-visible { --lift: -1.65vw; }
+  .project-plate:focus-visible { --lift: var(--raise); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-plate:hover { --lift: clamp(-30px, -1.65vw, -14px); }
+  .project-plate:hover { --lift: var(--raise); }
   /* Keep the original lower edge clickable as the plate rises. */
   .project-plate:hover::after {
     content: ""; position: absolute; top: 100%; left: 0; right: 0; height: calc(-1 * var(--lift));
@@ -155,14 +157,27 @@
 
 /* On narrow screens expose a horizontal band on each plate instead. */
 @media (max-width: 960px), (max-aspect-ratio: 1/1), (max-height: 580px) {
-  .projects-page { padding: 90px 0 24px; }
-  .projects-stage { width: min(87vw, 650px); }
-  .projects-stage h1 { position: static; font-size: clamp(45px, 12.5cqw, 76px); }
-  .deck-hint { position: static; justify-content: center; margin-top: 28px; }
+  .projects-page { padding: 76px 0 14px; }
+  .projects-stage {
+    width: min(87vw, 650px);
+    min-height: calc(100svh - 90px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .projects-stage h1 { position: static; font-size: clamp(40px, min(12.5cqw, 7svh), 76px); }
+  .deck-hint { position: static; justify-content: center; margin-top: clamp(18px, 3svh, 30px); }
+  @media (max-height: 635px) {
+    .deck-hint { display: none; }
+  }
   .project-deck {
-    --band: clamp(72px, (100svh - 262px) / (var(--steps) + 1.7), 135px);
-    height: calc(var(--band) * (var(--steps) + 1.7));
-    margin-top: clamp(26px, 5cqw, 44px);
+    /* Share the space below the heading. Keep a 48px tap area on short screens. */
+    --bands: calc(var(--steps) + 1.7);
+    --band: calc(100% / var(--bands));
+    flex: 1 0 calc(48px * var(--bands));
+    max-height: calc(115px * var(--bands));
+    height: auto;
+    margin-top: clamp(16px, min(6cqw, 3.5svh), 42px);
   }
   .plate-slot {
     width: 94%;
@@ -171,12 +186,15 @@
     top: calc(var(--band) * var(--i));
     z-index: var(--i);
   }
-  .project-plate { transform: translateY(var(--lift)) perspective(950px) rotateX(-12deg) skewY(-3deg); }
+  .project-plate {
+    --raise: -5px;
+    transform: translateY(var(--lift)) perspective(950px) rotateX(-12deg) skewY(-3deg);
+  }
   .plate-face { border-radius: min(5cqw, 21px); }
   .plate-title {
     left: 15cqw; right: auto; width: 54cqw;
     bottom: auto; top: 29%; transform: translateY(-50%);
-    font-size: clamp(16px, 5.6cqw, 25px);
+    font-size: clamp(15px, min(5.6cqw, 19cqh), 25px);
     text-align: left;
   }
   .plate-index {
@@ -275,6 +293,34 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 }
 .project .bigstat .num { color: var(--ink); line-height: 1.25; }
 .project .bigstat .lbl { display: block; margin-top: 6px; line-height: 1.4; }
+.project .project-features .num {
+  font: 600 clamp(22px, 2.45vw, 32px)/1.2 var(--sans);
+  letter-spacing: -.04em;
+}
+.summary-steps {
+  list-style: decimal-leading-zero;
+  padding-left: 2.2em;
+}
+.summary-steps li { padding-left: .55em; }
+.summary-steps li + li { margin-top: 16px; }
+.summary-steps li::marker { font: 500 15px var(--mono); color: var(--ink); }
+.summary-steps strong { display: block; }
+.import-gaps { margin: 24px 0; }
+.import-gaps figcaption { margin-bottom: 12px; font-weight: 600; color: var(--text); }
+.import-gap {
+  display: grid;
+  grid-template-columns: 5em 1fr 3em;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.gap-track, .gap-track > span { display: block; height: 12px; border-radius: 6px; }
+.gap-track { background: color-mix(in srgb, var(--pc) 12%, transparent); }
+.gap-track > span { background: var(--pc); }
+.import-gap strong { color: var(--ink); font-family: var(--mono); text-align: right; }
+.project-source { font-size: 14px; color: var(--text-dim); }
+.project-source a { color: var(--ink); text-underline-offset: .15em; }
 @media (max-width: 640px) {
   .project-sheet { width: 90vw; height: 86dvh; }
   .paper-bar { padding: 10px 12px; gap: 9px; }
@@ -282,5 +328,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .paper-bar span { display: none; }
   .project .bigstat { display: flex; align-items: center; gap: 14px; }
   .project .bigstat .num { min-width: 3.6em; font-size: 21px; }
+  .project .import-stats .num { min-width: 4.2em; font-size: 20px; }
+  .project .project-features .num { min-width: 4.7em; font-size: 18px; }
   .project .links a, .project .links .nolink { font-size: 12px; border-radius: 12px; }
 }

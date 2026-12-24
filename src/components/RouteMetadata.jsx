@@ -10,7 +10,7 @@ const ROUTE_META = {
   '/': DEFAULT_META,
   '/projects': {
     title: 'Projects — Adel Mithaiwala',
-    description: 'Measured work across bilingual RAG, Arabic dialect fine-tuning, a from-scratch GPT, a minimal agent loop, and Kubernetes delivery.'
+    description: 'Explore eight projects by Adel Mithaiwala, including bilingual RAG, on-device news summaries, a forecast of Bahrain’s imports and a hospital rota manager.'
   },
   '/skills': {
     title: 'Skills — Adel Mithaiwala',

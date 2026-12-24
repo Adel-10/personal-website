@@ -2,6 +2,23 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v58 (Project order)
+
+- Reordered the deck for AI/ML admissions and hiring. Bilingual RAG and its
+  dialect experiment lead, followed by Bahrain imports and the Briefly dissertation.
+  Each project keeps its artwork, colour and write-up.
+
+---
+
+# Portfolio handoff notes — v57 (Eight projects)
+
+- Added Briefly, the Bahrain imports analysis and the St. Bartholomew’s Hospital
+  team project as plates 06–08, with individual SVG drawings and reading cards.
+- Tightened desktop spacing and sized the stacked title bands to the available
+  height on smaller screens. The imports chart uses the project README’s estimates.
+
+---
+
 # Portfolio handoff notes — v56 (Well scroll hint)
 
 - Replaced the down arrow with a static “(scroll)” hint matching “(click)”.
