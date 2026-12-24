@@ -4,7 +4,6 @@ export default function GptProject() {
   return (
     <ProjectSection id="project-gpt">
       <h2 id="project-title">shakespeare-gpt — a GPT from scratch in raw PyTorch</h2>
-      <div className="tagline">No HuggingFace or transformer libraries, every component was implemented from scratch</div>
       <div className="links">
         <a href="https://github.com/Adel-10/shakespeare-gpt" target="_blank" rel="noopener noreferrer">github.com/Adel-10/shakespeare-gpt →</a>
       </div>
@@ -38,7 +37,7 @@ export default function GptProject() {
           <tbody>
             <tr><th>model</th><th>params</th><th>corpus</th><th>best val loss</th><th>perplexity</th><th>vs. random (61)</th></tr>
             <tr><td>Baseline</td><td>0.8M</td><td>98K chars</td><td>1.59</td><td>4.9</td><td>−61%</td></tr>
-            <tr><td>Scaled (full corpus)</td><td>11M</td><td>1.1M chars</td><td><strong>1.47</strong></td><td><strong>4.4</strong></td><td><strong>−65%</strong></td></tr>
+            <tr><td>Scaled (full corpus)</td><td>11M</td><td>1.1M chars</td><td>1.47</td><td>4.4</td><td>−65%</td></tr>
           </tbody>
         </table>
       </div>

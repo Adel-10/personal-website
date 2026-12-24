@@ -11,7 +11,7 @@ const pages = [
   { path: '/', name: 'Home', Component: Home },
   { path: '/projects', name: 'Projects', load: () => import('./pages/Projects.jsx') },
   { path: '/skills', name: 'Skills', load: () => import('./pages/Skills.jsx') },
-  { path: '/education', name: 'Education', load: () => import('./pages/Education.jsx') },
+  { path: '/education', name: 'Education', load: () => import('./pages/Education.jsx'), waitForReady: true },
   { path: '/experience', name: 'Experience', load: () => import('./pages/Experience.jsx') },
   { path: '/contact', name: 'Contact', load: () => import('./pages/Contact.jsx') }
 ];

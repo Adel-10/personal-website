@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { CANDLES } from '../data/tools.js';
 import './page-transition.css';
 
-function Recovery() {
+function Recovery({ onReady }) {
+  useLayoutEffect(() => { onReady?.(); }, [onReady]);
+
   return (
     <main id="main-content" className="page route-error" tabIndex="-1">
       <div className="wrap">
@@ -21,22 +23,26 @@ export default function PageTransition({ destination, children }) {
     page: destination,
     Component: destination.Component
   });
-  const [exiting, setExiting] = useState(false);
+  const [phase, setPhase] = useState('idle');
   const cover = useRef(null);
-  let stage = exiting ? 'exit' : 'idle';
+  // Keep the sheet at rest while a mounted page prepares its first frame.
+  const onReady = useCallback(() => {
+    setPhase(current => current === 'waiting' ? 'exit' : current);
+  }, []);
+  let stage = phase;
   if (!Component) stage = 'loading';
-  else if (page !== destination) stage = 'enter';
+  else if (page !== destination) stage = phase === 'idle' ? 'enter' : 'loading';
   const busy = stage !== 'idle';
 
   useLayoutEffect(() => {
-    if (stage === 'idle') return;
+    if (stage === 'idle' || stage === 'waiting') return;
 
     // Fetch in parallel with the sweep. Only wait for the sheet itself, never
     // the looping candles. Reduced motion has no animations to wait for.
     let cancelled = false;
     const sweep = Promise.allSettled(cover.current.getAnimations().map(animation => animation.finished));
     if (stage === 'exit') {
-      sweep.then(() => { if (!cancelled) setExiting(false); });
+      sweep.then(() => { if (!cancelled) setPhase('idle'); });
     } else {
       const next = destination.load
         ? destination.load().then(module => module.default, () => Recovery)
@@ -45,7 +51,7 @@ export default function PageTransition({ destination, children }) {
         if (cancelled) return;
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         setView({ page: destination, Component });
-        setExiting(true);
+        setPhase(destination.waitForReady ? 'waiting' : 'exit');
       });
     }
     // Back/Forward can supersede a slow import while the sheet is still up.
@@ -56,8 +62,8 @@ export default function PageTransition({ destination, children }) {
     <>
       <div inert={busy} aria-busy={busy}>
         {children}
-        <ErrorBoundary key={page.path} fallback={<Recovery />}>
-          {Component && <Component />}
+        <ErrorBoundary key={page.path} fallback={<Recovery onReady={onReady} />}>
+          {Component && <Component onReady={onReady} />}
         </ErrorBoundary>
       </div>
       <div className={busy ? 'page-cover' : undefined} role="status" aria-atomic="true">

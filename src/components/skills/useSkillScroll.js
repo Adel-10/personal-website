@@ -62,10 +62,10 @@ export default function useSkillScroll(root, count) {
     function rotate(turn) {
       wheel.style.setProperty('--rotation', `${-turn * 360 / count}deg`);
       cards.forEach((card, i) => {
-        const delta = Math.abs(i - turn);
-        const angle = Math.min(delta, count - delta);
-        const dim = 1 - 0.65 * smooth(0.08, 0.95, angle);
-        card.style.opacity = stacked ? 1 : dim * (1 - smooth(1, 1.45, angle));
+        // The cylinder wraps geometrically, but the reading order has two ends.
+        const stepsAway = Math.abs(i - turn);
+        const dim = 1 - 0.65 * smooth(0.08, 0.95, stepsAway);
+        card.style.opacity = stacked ? 1 : dim * (1 - smooth(1, 1.45, stepsAway));
       });
     }
 

@@ -5,8 +5,6 @@ import { SKILLS } from '../data/skills.js';
 import useSkillScroll from '../components/skills/useSkillScroll.js';
 import '../components/skills/skills.css';
 
-const number = value => String(value).padStart(2, '0');
-
 // Families of ellipses [centre x, centre y, radii x and y, rotation] for the six dotted marks.
 const shapes = [
   t => [0, 0, 47, 20, 140 * (t - 0.5)],
@@ -35,19 +33,17 @@ function SkillCard({ category, index, active }) {
     <article className="skill-card" inert={!active} aria-labelledby={`skill-${index}`}
       style={{ '--candle': `var(--c-${category.color})`, '--angle': `${index * 360 / SKILLS.length}deg` }}>
       <div className="skill-card-head">
-        <div>
-          <span className="skill-number">{number(index + 1)} / {number(SKILLS.length)}</span>
-          <h2 id={`skill-${index}`}>{category.title}</h2>
-        </div>
+        <h2 id={`skill-${index}`}>{category.title}</h2>
         <SkillMark index={index} />
       </div>
-      <ul className="skill-tools" aria-label="Tools">
-        {category.tools.map(tool => <li key={tool}>{tool}</li>)}
-      </ul>
       <dl className="skill-list">
         {category.skills.map(([name, detail]) => (
           <div key={name}><dt>{name}</dt><dd>{detail}</dd></div>
         ))}
+        <div className="skill-tools">
+          <dt>Skills used</dt>
+          <dd>{category.tools.join(', ')}</dd>
+        </div>
       </dl>
       <div className="skill-evidence">
         <Link to="/projects">{category.proof} <ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -81,8 +77,8 @@ export default function Skills() {
           <canvas className="skills-canvas" aria-hidden="true" />
           <div className="skills-layout wrap wrap-wide">
             <div className="skills-copy">
-              <h1>Skills<span aria-hidden="true">.</span></h1>
-              <p>From training a transformer in PyTorch to shipping a service on Kubernetes.</p>
+              <h1>Skills</h1>
+              <p>Skills I’ve developed through university coursework, professional experience and personal projects.</p>
               <button type="button" className="skills-enter" onClick={() => goTo(0)} inert={!stacked && !inIntro}>
                 <span><ArrowDown size={19} aria-hidden="true" /></span>
                 Scroll to explore
@@ -100,7 +96,7 @@ export default function Skills() {
             </div>
           </div>
           <div className="skills-controls" inert={inIntro} role="group" aria-label="Choose a skill category">
-            <button type="button" className="skill-arrow" aria-label={current === 0 ? 'Back to introduction' : 'Previous category'}
+            <button type="button" className="skill-arrow" aria-label="Previous category" disabled={current <= 0}
               onClick={() => goTo(current - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>
             {SKILLS.map((category, i) => (
               <button key={category.title} className="skill-stop" type="button" aria-label={category.title}

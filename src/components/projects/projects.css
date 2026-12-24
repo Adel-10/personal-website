@@ -19,19 +19,6 @@
   font: 400 7.25cqw/1 "Hero Roboto", var(--sans);
   letter-spacing: -.065em;
 }
-.projects-stage h1 span { color: var(--c-red); }
-.deck-hint {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-dim);
-  font: 500 clamp(13px, 1.16cqw, 18px)/1.4 var(--mono);
-  letter-spacing: -.03em;
-}
-.deck-hint svg { width: 1.5em; height: 1.5em; stroke-width: 1.6; color: var(--text); }
 .project-deck {
   position: relative;
   height: clamp(44cqw, 100svh - 134px, 50cqw);
@@ -166,10 +153,6 @@
     justify-content: center;
   }
   .projects-stage h1 { position: static; font-size: clamp(40px, min(12.5cqw, 7svh), 76px); }
-  .deck-hint { position: static; justify-content: center; margin-top: clamp(18px, 3svh, 30px); }
-  @media (max-height: 635px) {
-    .deck-hint { display: none; }
-  }
   .project-deck {
     /* Share the space below the heading. Keep a 48px tap area on short screens. */
     --bands: calc(var(--steps) + 1.7);
@@ -257,7 +240,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   letter-spacing: -.025em;
 }
 .paper-bar .plate-art { color: var(--ink); width: 46px; flex: none; stroke-width: 2.7; }
-.paper-bar span { font: 500 14px/1 var(--mono); color: var(--ink); }
+.paper-bar span { font: 500 16px/1 var(--mono); color: var(--ink); }
 .paper-bar button {
   display: grid; place-items: center;
   width: 42px; height: 42px; margin-left: auto;
@@ -285,7 +268,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   margin-bottom: 12px;
 }
 .project ul { padding-left: 1.3em; }
-.project .links a, .project td strong, .project pre .hl { color: var(--ink); }
+.project .links a, .project pre .hl { color: var(--ink); }
 .project table { overflow-wrap: normal; }
 .project .bigstats {
   padding: 16px 0 19px;
@@ -293,10 +276,6 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 }
 .project .bigstat .num { color: var(--ink); line-height: 1.25; }
 .project .bigstat .lbl { display: block; margin-top: 6px; line-height: 1.4; }
-.project .project-features .num {
-  font: 600 clamp(22px, 2.45vw, 32px)/1.2 var(--sans);
-  letter-spacing: -.04em;
-}
 .summary-steps {
   list-style: decimal-leading-zero;
   padding-left: 2.2em;
@@ -304,9 +283,9 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .summary-steps li { padding-left: .55em; }
 .summary-steps li + li { margin-top: 16px; }
 .summary-steps li::marker { font: 500 15px var(--mono); color: var(--ink); }
-.summary-steps strong { display: block; }
+.summary-steps h4 { font: 400 1em/1.5 var(--sans); color: var(--ink); margin-bottom: 4px; }
 .import-gaps { margin: 24px 0; }
-.import-gaps figcaption { margin-bottom: 12px; font-weight: 600; color: var(--text); }
+.import-gaps figcaption { margin-bottom: 12px; color: var(--text); }
 .import-gap {
   display: grid;
   grid-template-columns: 5em 1fr 3em;
@@ -318,7 +297,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .gap-track, .gap-track > span { display: block; height: 12px; border-radius: 6px; }
 .gap-track { background: color-mix(in srgb, var(--pc) 12%, transparent); }
 .gap-track > span { background: var(--pc); }
-.import-gap strong { color: var(--ink); font-family: var(--mono); text-align: right; }
+.import-gap .gap-value { color: var(--ink); font-family: var(--mono); text-align: right; }
 .project-source { font-size: 14px; color: var(--text-dim); }
 .project-source a { color: var(--ink); text-underline-offset: .15em; }
 @media (max-width: 640px) {
@@ -327,8 +306,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .paper-bar .plate-art { width: 32px; }
   .paper-bar span { display: none; }
   .project .bigstat { display: flex; align-items: center; gap: 14px; }
-  .project .bigstat .num { min-width: 3.6em; font-size: 21px; }
-  .project .import-stats .num { min-width: 4.2em; font-size: 20px; }
-  .project .project-features .num { min-width: 4.7em; font-size: 18px; }
+  .project .bigstat .num { min-width: 3.6em; font-size: 23px; }
+  .project .import-stats .num { min-width: 4.2em; font-size: 22px; }
   .project .links a, .project .links .nolink { font-size: 12px; border-radius: 12px; }
 }

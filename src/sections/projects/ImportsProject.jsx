@@ -7,7 +7,6 @@ export default function ImportsProject() {
   return (
     <ProjectSection id="project-bahrain-imports">
       <h2 id="project-title">Bahrain’s imports during the 2026 Gulf war</h2>
-      <div className="tagline">Forecasting the shortfall and tracing how goods still reached the island</div>
       <div className="links">
         <a href="https://github.com/Adel-10/bahrain-imports-2026" target="_blank" rel="noopener noreferrer">
           github.com/Adel-10/bahrain-imports-2026 →
@@ -42,13 +41,13 @@ export default function ImportsProject() {
           <div className="import-gap" key={period}>
             <span>{period}</span>
             <span className="gap-track" aria-hidden="true"><span style={{ width: `${gap}%` }} /></span>
-            <strong>{gap}%</strong>
+            <span className="gap-value">{gap}%</span>
           </div>
         ))}
       </figure>
       <p>
         By June and July, the gap had narrowed by two thirds. The recovery was uneven.
-        Vehicles and machinery together accounted for <strong>64% of the missing import value</strong>.
+        Vehicles and machinery together accounted for 64% of the missing import value.
       </p>
 
       <h3>How much of the gap could be forecast error?</h3>
@@ -61,7 +60,7 @@ export default function ImportsProject() {
       </p>
       <p>
         Past forecast errors put the estimated March to July shortfall in a range
-        of <strong>BD 539–710 million</strong>.
+        of BD 539–710 million.
         The boosted trees estimated a 33% gap, close to the 32% from ridge.
       </p>
 

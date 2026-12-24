@@ -153,7 +153,7 @@
 .xp-role:focus { outline: none; }
 /* Fade the panels separately so their backdrop blur can still see the field. */
 .xp-summary, .xp-details > div, .xp-top { opacity: var(--xp-enter, 1); }
-.xp-summary { position: relative; padding-top: .6em; }
+.xp-summary { position: relative; align-self: center; }
 .xp-summary::before {
   content: "";
   position: absolute;
@@ -164,14 +164,7 @@
   filter: blur(22px);
   pointer-events: none;
 }
-.xp-dates {
-  font: clamp(12px, 1vw, 14px) var(--mono);
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-.xp-dates span { display: inline-flex; gap: 10px; align-items: center; }
-.xp-dates span::before, .xp-details h3::before {
+.xp-details h3::before {
   content: '';
   display: block;
   width: 9px;
@@ -180,7 +173,7 @@
   background: var(--xp-color);
 }
 .xp-summary h2 {
-  margin: .24em 0 .22em -.054em;
+  margin: 0 0 .22em -.054em;
   font: 400 clamp(56px, min(7.7vw, 12.2dvh), 134px)/.97 var(--xp-font);
   letter-spacing: -.06em;
   text-wrap: balance;
@@ -191,35 +184,8 @@
   letter-spacing: -.035em;
   font-weight: 550;
 }
+.xp-dates { margin-top: 8px; font: clamp(16px, 1.4vw, 22px)/1.4 var(--mono); }
 .xp-org { color: var(--text-dim); margin-top: 6px; font-size: clamp(15px, 1.28vw, 19px); line-height: 1.3; }
-.xp-stat {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: clamp(16px, 3dvh, 38px);
-  font: 13px/1.35 var(--mono);
-  max-width: 26em;
-  text-wrap: balance;
-}
-.xp-stat strong {
-  font: 650 clamp(42px, min(4.45vw, 7dvh), 72px)/1 var(--sans);
-  letter-spacing: -.07em;
-  color: color-mix(in srgb, var(--xp-color) 72%, var(--text));
-}
-.xp-skills {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  list-style: none;
-  margin-top: clamp(18px, 3.5dvh, 42px);
-}
-.xp-skills li {
-  border: 1px solid var(--glass-border);
-  background: rgb(255 255 255 / 58%);
-  border-radius: 50px;
-  padding: 6px 12px;
-  font: 12px/1.35 var(--mono);
-}
 .xp-details { display: grid; gap: 12px; }
 .xp-details > div {
   border: 1px solid rgb(255 255 255 / 90%);
@@ -290,11 +256,7 @@
   .xp-scroll svg { width: 30px; height: 30px; padding: 6px; }
   .xp-role { grid-template-columns: 1fr; padding-block: 92px max(140px, 23svh); }
   .xp-role .xp-top { margin-top: 0; }
-  .xp-summary { padding-top: 0; }
   .xp-summary h2 { font-size: clamp(42px, 10vw, 68px); }
-  .xp-stat { font-size: 12px; }
-  .xp-skills { gap: 5px; margin-top: 16px; }
-  .xp-skills li { padding: 4px 9px; font-size: 11px; }
   .xp-details { gap: 10px; }
   .xp-details > div { border-radius: 18px; }
 }

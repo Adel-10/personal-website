@@ -1,11 +1,11 @@
 # Adel Mithaiwala — Portfolio Website: Agent Brief
 
 Single source of truth for any AI agent picking up this project. Read this first.
-`HANDOFF.md` is the chronological changelog (v3 → v58). Its older entries are **partly
+`HANDOFF.md` is the chronological changelog (v3 → v60). Its older entries are **partly
 stale**: the signal board, skill tree, ball pit and tool sphere it describes are no longer on the site.
 Where the two disagree, this file wins.
 
-Last updated on **2026-12-23**.
+Last updated on **2026-12-24**.
 
 ---
 
@@ -171,7 +171,8 @@ legacy/                    Old single-file v2 site, kept for reference
   destination's dynamic import as a cream sheet with six candles and the page name
   rises. Two 350 ms sweeps frame a pause of at least 400 ms at the centre.
   The page swaps at the top of its scroll range once covered and loaded.
-  A direct non-Home visit starts covered. Reduced
+  Education sets `waitForReady` so the sheet stays in place until the scene or
+  its static fallback calls `onReady`. A direct non-Home visit starts covered. Reduced
   motion uses a static loading status. The initial well handoff skips the sheet.
   Failed downloads and render errors leave navigation and “Reload page” available.
 - **SectionBackground:** each background is its own lazy chunk. It mounts only while within
@@ -227,8 +228,8 @@ legacy/                    Old single-file v2 site, kept for reference
   to Home. `well.webp` and `well-portrait.webp` cover the initial scene load.
 
 - Two-column `wrap-wide` grid.
-- **Left:** kicker "ML/AI Engineer · Bahrain", static name in self-hosted Roboto Regular
-  ("Mithaiwala" in candle red), two lede paragraphs, and five quick-links
+- **Left.** The full name uses plum ink in self-hosted Roboto Regular. Two
+  regular-weight paragraphs introduce Adel, followed by five quick-links
   (each lights a different candle on hover).
 - **Right:** the **Spline robot** (`prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode`),
   which tracks the mouse. A soft orange glow follows the cursor only inside the robot's box.
@@ -260,6 +261,9 @@ legacy/                    Old single-file v2 site, kept for reference
   modal dialog. The Web Animations API moves the glass from its measured pose to a
   solid, matching card. Only the write-up scrolls. The close button, Escape and a
   click outside return it to its slot. Reduced motion skips the lift and travel.
+  Cards keep the title, optional repository link or availability note, and regular-weight
+  body copy. Only RAG, dialect fine-tuning, Bahrain imports and shakespeare-gpt have
+  a row of quantitative results above the write-up.
 - **Key facts (do not alter without a source):**
   - **RAG:** hit@6 33/33, faithfulness 32/33, abstention 6/6, 0 false abstentions, EN↔AR
     cosine 0.781 vs 0.548, 1,133 chunks.
@@ -285,8 +289,10 @@ legacy/                    Old single-file v2 site, kept for reference
   position to the particles, camera and CSS 3D rotation in both directions. The constants
   `INTRO`, `STEP` and `HOLD` tune the approach, travel per card and pause between turns.
 - Six HTML cards sit around a vertical cylinder in order from Deep learning to Delivery
-  & ops. Only the front card is interactive. Scrolling stops at the last card. The
-  arrows and six category buttons scroll to the same positions as manual scrolling.
+  & ops. Only the front card is interactive. The first and last cards hide the
+  neighbour and arrow beyond the end of the sequence. The arrows and six category
+  buttons scroll to the same positions as manual scrolling. Each card lists the
+  tools as plain text under “Skills used” just above its evidence links.
 - Reduced motion and windows too short for the tallest card use a static sphere and
   stacked cards. Resize and motion preference changes recheck the fit.
 
@@ -298,8 +304,9 @@ legacy/                    Old single-file v2 site, kept for reference
   Scrolling back reverses the same camera path. Three buttons jump to the reading positions.
 - **Rendering.** `books.js` and `cap.js` build the geometry and textures locally.
   `study.js` holds the camera poses and computes shadows once. `BookStack.jsx` redraws
-  on scroll position changes or resize. The transparent `education-books.webp` poster
-  shows the opening pose while loading and if WebGL fails.
+  on scroll position changes or resize. Its first draw at a nonzero size releases the
+  transition on the next frame. The temporary `education-books.webp` poster does
+  not release it. If the poster is the final fallback, its load or error event does.
 - **Three milestones:**
   1. **2022:** Ibn Khuldoon National School. Top of class, plus awards.
   2. **'22–'23:** KCL CS Foundation Year. 3 A* equivalents.
@@ -335,7 +342,8 @@ legacy/                    Old single-file v2 site, kept for reference
     - **Student rep** (green): Informatics, Sep 2023–May 2025, elected twice, 200+ students.
     - **PhD mentee** (yellow): Informatics PhD mentorship, Jan–Mar 2024, HCI, final
       presentation.
-- **Scrolling.** Each role has a summary and three glass panels. Native scroll
+- **Scrolling.** Each role has a heading, an unnumbered position and its dates directly below. The three
+  glass panels include the relevant figures within the descriptions. Native scroll
   progress uses measured article positions, so long phone layouts can grow freely.
 - **Gravity.** One Three.js canvas draws the solid and glass spheres as two instanced
   meshes. They float at the title, fall at the first role and stay down through all

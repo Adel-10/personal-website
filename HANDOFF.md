@@ -2,6 +2,27 @@
 > chronological changelog, and older entries describe things since replaced (e.g. the
 > Skills page now uses a dither explosion and a 3D carousel).
 
+# Portfolio handoff notes — v60 (Experience dates)
+
+- Removed role numbers and placed the dates directly below each position
+  on both the Professional and Leadership paths.
+
+---
+
+# Portfolio handoff notes — v59 (Page cleanup and Education reveal)
+
+- Simplified Home typography, removed trailing dots on transitions, Projects
+  and Skills, and removed the Projects selection hint.
+- Removed project taglines and inline bolding. Enlarged section headings and
+  figures. RAG, dialect fine-tuning, imports and shakespeare-gpt keep their results rows.
+- Moved the Skills tools into a plain list above the evidence links and stopped
+  the carousel showing a neighbour or arrow past either end.
+- Education now waits for the first book and cap frame or the final poster.
+- Numbered positions within each Experience path, enlarged dates, removed chips
+  and moved the figures into the relevant descriptions.
+
+---
+
 # Portfolio handoff notes — v58 (Project order)
 
 - Reordered the deck for AI/ML admissions and hiring. Bilingual RAG and its

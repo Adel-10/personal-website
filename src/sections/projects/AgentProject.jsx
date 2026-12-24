@@ -4,31 +4,14 @@ export default function AgentProject() {
   return (
     <ProjectSection id="project-agent">
       <h2 id="project-title">minimal-agent — an LLM agent loop with no framework</h2>
-      <div className="tagline">Plan → execute (with tools) → reflect</div>
       <div className="links">
         <a href="https://github.com/Adel-10/minimal-agent" target="_blank" rel="noopener noreferrer">github.com/Adel-10/minimal-agent →</a>
       </div>
 
-      <div className="bigstats">
-        <div className="bigstat">
-          <span className="num">~230</span>
-          <span className="lbl">lines of pure Python</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">3</span>
-          <span className="lbl">runnable stages — diff them</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">0</span>
-          <span className="lbl">frameworks — just the SDK</span>
-        </div>
-      </div>
-
       <p>
-        A working agent built to visualize sequenced LLM calls with different system prompts sharing one
-        piece of state: the message history. Built without LangChain, using only the <code>anthropic</code>{' '}
-        SDK. It's structured as three runnable stages, each adding one concept, so you can see exactly what
-        "tools + a loop" and "reflection" look like.
+        I built this agent in about 230 lines of Python using the <code>anthropic</code> SDK.
+        Three runnable stages show how the agent plans, calls tools and reviews its work.
+        The agent passes the message history between model calls that use different system prompts.
       </p>
 
       <p>

@@ -4,24 +4,8 @@ export default function CiK8sProject() {
   return (
     <ProjectSection id="project-cik8s">
       <h2 id="project-title">ci-k8s — CI/CD pipeline to Kubernetes</h2>
-      <div className="tagline">Jenkins → Docker → Kubernetes: a service shipped the way ops teams ship</div>
       <div className="links">
         <a href="https://github.com/Adel-10/ci-k8s" target="_blank" rel="noopener noreferrer">github.com/Adel-10/ci-k8s →</a>
-      </div>
-
-      <div className="bigstats">
-        <div className="bigstat">
-          <span className="num">3</span>
-          <span className="lbl">pipeline stages — Jenkins → Docker → K8s</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">2</span>
-          <span className="lbl">replicas behind a Service</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">2</span>
-          <span className="lbl">probes — readiness + liveness</span>
-        </div>
       </div>
 
       <p>

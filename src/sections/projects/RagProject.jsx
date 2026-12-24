@@ -4,7 +4,6 @@ export default function RagProject() {
   return (
     <ProjectSection id="project-rag">
       <h2 id="project-title">Bilingual RAG over Bahrain's labour authority (LMRA)</h2>
-      <div className="tagline">Cross-lingual retrieval + cite-or-abstain guardrails over official English/Arabic government content</div>
       <div className="links">
         <a href="https://github.com/Adel-10/lmra-bilingual-rag" target="_blank" rel="noopener noreferrer">github.com/Adel-10/lmra-bilingual-rag →</a>
       </div>
@@ -43,8 +42,8 @@ export default function RagProject() {
       <p>
         The core idea is that English and Arabic share one embedding space, so a question in either language
         can find a passage in either. This proved to be the case on this corpus: chunks that are translations
-        of each other average a cosine similarity of <strong>0.78</strong>, while random English–Arabic pairs
-        average <strong>0.55</strong>. This means that the meaning of a passage matters far more than which
+        of each other average a cosine similarity of 0.78, while random English–Arabic pairs
+        average 0.55. This means that the meaning of a passage matters far more than which
         language it is written in. The one case that failed at first was a casual English question about a law
         that exists only in formal Arabic. The fix was to translate the question at query time, embed both
         versions, and score each chunk by whichever version matches it better. Translating questions resulted
@@ -68,11 +67,11 @@ export default function RagProject() {
         <table>
           <tbody>
             <tr><th>metric</th><th>overall</th><th>EN</th><th>AR</th><th>cross-lingual</th></tr>
-            <tr><td>retrieval hit@6</td><td><strong>33/33</strong></td><td>18/18</td><td>15/15</td><td>9/9</td></tr>
-            <tr><td>citation correct</td><td><strong>33/33</strong></td><td>18/18</td><td>15/15</td><td>9/9</td></tr>
-            <tr><td>faithfulness SUPPORTED</td><td><strong>32/33</strong></td><td>17/18</td><td>15/15</td><td>9/9</td></tr>
-            <tr><td>abstained on out-of-corpus</td><td><strong>6/6</strong></td><td>3/3</td><td>3/3</td><td>—</td></tr>
-            <tr><td>false abstention</td><td><strong>0/33</strong></td><td>0/18</td><td>0/15</td><td>0/9</td></tr>
+            <tr><td>retrieval hit@6</td><td>33/33</td><td>18/18</td><td>15/15</td><td>9/9</td></tr>
+            <tr><td>citation correct</td><td>33/33</td><td>18/18</td><td>15/15</td><td>9/9</td></tr>
+            <tr><td>faithfulness SUPPORTED</td><td>32/33</td><td>17/18</td><td>15/15</td><td>9/9</td></tr>
+            <tr><td>abstained on out-of-corpus</td><td>6/6</td><td>3/3</td><td>3/3</td><td>—</td></tr>
+            <tr><td>false abstention</td><td>0/33</td><td>0/18</td><td>0/15</td><td>0/9</td></tr>
           </tbody>
         </table>
       </div>

@@ -11,19 +11,10 @@ function Role({ role, index, count, onTop }) {
   return (
     <article className="xp-role" tabIndex="-1" style={{ '--xp-color': `var(--c-${role.color})` }}>
       <div className="xp-summary">
-        <div className="xp-dates">
-          <span>0{index + 1} / 0{count}</span>
-          {role.dates}
-        </div>
         <h2>{role.title}</h2>
         <p className="xp-position">{role.position}</p>
+        <div className="xp-dates">{role.dates}</div>
         {role.organisation && <p className="xp-org">{role.organisation}</p>}
-        {role.stat && (
-          <p className="xp-stat"><strong>{role.stat[0]}</strong>{role.stat[1]}</p>
-        )}
-        <ul className="xp-skills" aria-label="Skills and highlights">
-          {role.skills.map(skill => <li key={skill}>{skill}</li>)}
-        </ul>
       </div>
       <div className="xp-details">
         {role.details.map(([heading, text]) => (

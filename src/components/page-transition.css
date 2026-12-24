@@ -41,7 +41,6 @@
   letter-spacing: -.065em;
   padding-right: .065em;
 }
-.page-destination::after { content: '.'; color: var(--c-red); }
 .page-loading {
   display: block;
   margin-bottom: .8em;

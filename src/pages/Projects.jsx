@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, MousePointer2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import PlateArt from '../components/projects/PlateArt.jsx';
 import ProjectDialog from '../components/projects/ProjectDialog.jsx';
 import RagProject from '../sections/projects/RagProject.jsx';
@@ -44,7 +44,7 @@ export default function Projects() {
   return (
     <main id="main-content" className="projects-page" tabIndex="-1">
       <div className="projects-stage">
-        <h1>Projects<span aria-hidden="true">.</span></h1>
+        <h1>Projects</h1>
         <div className="project-deck" style={{ '--steps': projects.length - 1 }}>
           {projects.map((project, i) => (
             <div key={project.art} className="plate-slot"
@@ -57,7 +57,6 @@ export default function Projects() {
             </div>
           ))}
         </div>
-        <p className="deck-hint"><MousePointer2 aria-hidden="true" />Select a project to explore</p>
       </div>
       {selection && (
         <ProjectDialog selection={selection} onDismiss={() => setSelection(null)}>

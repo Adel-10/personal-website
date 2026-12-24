@@ -4,28 +4,12 @@ export default function RotaProject() {
   return (
     <ProjectSection id="project-rota">
       <h2 id="project-title">A staff rota for St. Bartholomew’s Hospital</h2>
-      <div className="tagline">Undergraduate group project · London · Python and Django</div>
-
-      <div className="bigstats project-features">
-        <div className="bigstat">
-          <span className="num">Staff</span>
-          <span className="lbl">their own shifts and leave requests</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">Leads</span>
-          <span className="lbl">their department’s rota</span>
-        </div>
-        <div className="bigstat">
-          <span className="num">Managers</span>
-          <span className="lbl">shift allocations across departments</span>
-        </div>
-      </div>
 
       <p>
-        St. Bartholomew’s Hospital asked our team to build a tool for coordinating staff
-        shifts. We met with managers and hospital representatives to understand where
-        scheduling got difficult and what each person needed to see. Those meetings
-        shaped the calendar and leave approval process in our Django web app.
+        During my undergraduate degree, St. Bartholomew’s Hospital in London asked our team
+        to build a staff scheduling tool. We met with hospital managers and representatives
+        to understand where scheduling got difficult and what each person needed to see. Those meetings
+        shaped the calendar and leave approval process we built with Python and Django.
       </p>
 
       <h3>One rota, three views</h3>
@@ -39,8 +23,8 @@ export default function RotaProject() {
       <h3>What happens when someone takes leave?</h3>
       <p>
         A shift can have several people on it. If one person takes leave, their colleagues
-        still need to see that shift on the rota. We modelled the <strong>shift</strong> and
-        each person’s <strong>assignment</strong> separately. A database constraint prevents
+        still need to see that shift on the rota. We modelled the shift and
+        each person’s assignment separately. A database constraint prevents
         the same person from being assigned to a shift twice.
       </p>
       <p>

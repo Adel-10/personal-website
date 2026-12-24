@@ -52,11 +52,14 @@ function Chapters() {
   );
 }
 
-export default function Education() {
+export default function Education({ onReady }) {
   const main = useRef(null);
   const { stage, current, stacked, reduced, loadCard, goTo } = useEducationScrolly(main);
   const last = current === chapters.length - 1;
-  const poster = <img src={import.meta.env.BASE_URL + 'assets/education-books.webp'} alt="" />;
+  const posterSrc = import.meta.env.BASE_URL + 'assets/education-books.webp';
+  // Only the final fallback can release the cover. Keep the temporary image
+  // keyed separately so a cached load during the WebGL probe can't count.
+  const poster = <img src={posterSrc} alt="" onLoad={onReady} onError={onReady} />;
 
   return (
     <main id="main-content" tabIndex="-1" ref={main} className={`education${stacked ? ' is-stacked' : ''}`}>
@@ -65,8 +68,8 @@ export default function Education() {
         <div className="edu-scene">
           <div className="edu-art" aria-hidden="true">
             {stacked ? poster : (
-              <RendererBoundary fallback={poster} loading={poster}>
-                <BookStack stage={stage} />
+              <RendererBoundary fallback={poster} loading={<img key="loading" src={posterSrc} alt="" />}>
+                <BookStack stage={stage} onReady={onReady} />
               </RendererBoundary>
             )}
           </div>

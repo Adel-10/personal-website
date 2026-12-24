@@ -69,15 +69,13 @@ export default function Hero() {
     <header id="top">
       <div className="wrap wrap-wide hero-grid">
         <div className="hero-text">
-          <div className="kicker reveal">ML/AI Engineer · Bahrain</div>
-          <h1 className="hero-name">Adel <span>Mithaiwala</span></h1>
+          <h1 className="hero-name">Adel Mithaiwala</h1>
           <p className="lede reveal">
             Aspiring AI/ML engineer, passionate about reliable machine learning for real-world decisions.
           </p>
           <p className="lede reveal">
-            First-class BSc (Hons) <strong>Computer Science with Management</strong>, King's College London
-            (with distinction). Previously an intern on <strong>KPMG's AI team</strong> and at{' '}
-            <strong>Batelco</strong>.
+            First-class BSc (Hons) Computer Science with Management, King's College London
+            (with distinction). Previously an intern on KPMG's AI team and at Batelco.
           </p>
           <div className="quick-links reveal">
             <Link to="/projects">projects →</Link>

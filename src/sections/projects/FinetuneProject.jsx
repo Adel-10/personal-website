@@ -4,7 +4,6 @@ export default function FinetuneProject() {
   return (
     <ProjectSection id="project-finetune">
       <h2 id="project-title">Dialect fine-tune — teaching an embedder Gulf Arabic</h2>
-      <div className="tagline">Two-phase contrastive fine-tuning to close the dialect→MSA retrieval gap in the bilingual RAG system</div>
       <div className="links">
         <span className="nolink">write-up available on request — repo not yet published</span>
       </div>
@@ -29,7 +28,7 @@ export default function FinetuneProject() {
         way they speak: casual, abbreviated, and in Bahraini dialect. The system deals with this by sending
         every question to a language model for translation first. This project investigates whether
         fine-tuning the embedding model itself can close the gap between dialect questions and formal-Arabic
-        answers, so the translation step isn't needed. The answer found is <strong>partly</strong>.
+        answers. Fine-tuning closed part of that gap.
       </p>
 
       <p>
@@ -52,7 +51,7 @@ export default function FinetuneProject() {
             <tr><th>model</th><th>dialect hit@6</th><th>dialect MRR</th><th>held-out testset MRR</th></tr>
             <tr><td>base e5-small</td><td>57/68</td><td>0.687</td><td>0.848</td></tr>
             <tr><td>civic pairs only</td><td>60/68</td><td>0.699</td><td>0.828</td></tr>
-            <tr><td><strong>+ Doha↔MSA warm-up (epoch 2)</strong></td><td><strong>63/68</strong></td><td><strong>0.766</strong></td><td>0.851</td></tr>
+            <tr><td>+ Doha↔MSA warm-up (epoch 2)</td><td>63/68</td><td>0.766</td><td>0.851</td></tr>
           </tbody>
         </table>
       </div>
